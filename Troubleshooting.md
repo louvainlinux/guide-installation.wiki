@@ -1,0 +1,36 @@
+YOUR COMPUTER BOOTS DIRECTLY TO WINDOWS
+============================
+
+This is a common problem and if you do not get a GRUB menu , re-installing or repairing grub will
+NOT HELP
+Notice the “UEFI Boot Option Priority” or “Boot Option Menu” . Usually Windows is the default
+and Ubuntu (or as in the second picture elementary OS) will be an option.
+Once you select Ubuntu on the UEFI boot menu you will then get a grub menu. You should be able
+to boot either Ubuntu or Windows from the grub menu.
+Another issue that could make the system boot directly to Windows (without even showing the
+GRUB menu) is if either Windows took hold of the boot manager or after installing Ubuntu, the EFI
+partition was not properly configured for Windows. To solve this, simply go to Windows and open a
+terminal, then type the following (Need Administrative Privileges) :
+`bcdedit /set {bootmgr} path \EFI\ubuntu\grubx64.efi`
+This will configure the Windows Boot Manager to take into consideration the GRUB Boot Manager.
+This could still happen even after running the Boot Repair from within Ubuntu. So making sure that
+Windows reads the Ubuntu EFI partition, in case you are using an EFI boot system instead of the old
+BIOS will solve it.
+
+Repairing the Boot
+=================
+
+Une fois l’installation finie, si Windows 8 ne boot pas et il n’y a que Ubuntu qui boot, ne vous
+inquiétez pas. Depuis Ubuntu, installez Boot-Repair en ouvrait un terminal et en tapant ce qui suit :
+```
+sudo add-apt-repository ppa:yannubuntu/boot-repair
+sudo apt-get update
+sudo apt-get install boot-repair
+boot-repair
+```
+Boot Repair mentionnera que vous avec des erreur GRUB, que vous avez un systèmes EFI et que
+Ubuntu gère. Comme Ubuntu gère (Ça ne marche pas si Ubuntu ne gère pas !), cliquez sur “Apply” pour
+que boot repair répare tout. Maintenant, rebootez et vous devriez voir Windows 8 et Ubuntu côte à côte.
+En cas de rare problème de boot, partitionnement ou utilisation de vieux disques durs sur de nouvelles
+cartes mères, la solution serait d’utiliser FixParts (http://www.rodsbooks.com/fixparts/) qui résoud
+les problèmes de partitions mal alignés ou autre problèmes de partitionnement.
