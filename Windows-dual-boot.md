@@ -1,0 +1,133 @@
+Prise d'informations
+==================
+
+1. Architecture: x86_64 à priori (sauf pour PCs très vieux => parfois x86 ou tablettes: ARM). Processeur i3/i5/i7 -> tjs x86_64
+2. Secure boot: aller dans start menu, lancer powershell en admin et run `ms$ Confirm-SecureBootUEFI`. Résultats possibles:
+  + True: le secure boot est activé
+  + False: le secure boot est désactivé
+  + Cmdlet not supported on this platform: secure boot n'est pas supporté
+3. Méthode de partitionnement: GPT ou MBR.
+TODO: comment voir ça sous windows ? (a priori: >= windows 8 -> GPT, sinon MBR)
+
+Choix de l'utilisateur
+====================
+
+1. Distro: dire qu'on installe ubuntu
+2. Taille de l'install: pour `/`: minimum 10 GB, mais très short 50GB est bien.
+SWAP: souvent 4GB si assez d'espace disque
+/home séparée ou pas: de préférence, faire /home séparée, si assez d'espace disque (genre 30GB / et 30 GB /home minimum)
+Intérêt: avec un /home séparé, on peut réinstaller facilement sans perdre de données
+4. **Ne pas** chiffrer le home sauf si demande explicite de l'utilisateur (+ de risques de pertes de données)
+
+Faire de la place
+=================
+
+1. S'assurer d'avoir de la place sur le disque dur
+2. Réduire la partition via "Gestionnaire de Disques" (diskmgmt / compmgmt.msc)
+3. Si ça ne fonctionne pas alors qu'il y a de la place sur le disque dur, essayer une défragmentation/optimisation (peut être *très* long)
+
+Préparer windows
+===============
+
+1. Désactiver le fast boot: à faire depuis windows ! `Control panel -> Power Options -> Choose what the power button does -> Change settings that are currently unavailable` (`Panneau de configuration -> Choisir les options d'alimentation -> Choisir ce que le bouton fait -> Changer les options non-disponibles`.
+2. Désactiver hibernation: `powercfg.exe -h off`
+
+Booter sur la clé
+=================
+
+1. Appuyer sur shift quand vous cliquez sur le bouton “Redémarrer” puis aller dans Troubleshoot puis
+UEFI Firmware Settings.
+2. Désactiver secure boot si possible
+3. Disable Fast Boot
+4. Le “Boot Mode” doit être en “CSM (Compatibility Support Module) et pas “UEFI Boot”. (C’est
+pour que l’UEFI apparaisse comme un BIOS)
+5. Enable “UEFI Boot”. Il ne faut surtout pas booter en Legacy !
+6. Mettre l’USB en priorité dans l’ordre de Boot. Si l’USB n’est pas proposé, essayer de rebooter après
+avoir désactivé le Secure Boot.
+7. Il se peut qu’il faille créer la Boot Entry soi-même (e.g. ASUS), pour cela, il faut le faire pointer vers
+/boot/BOOTx86_64.efi.
+8. Remarque sur le SecureBoot: Ce n’est pas requis de désactiver SecureBoot dans le firmware pour
+Ubuntu 12.04.2 (64 bit versions) et plus récente si l’ordi a la “recommended Microsoft Third-Party
+Marketplace keys” dans son firmware. S’il y a un problème, il faut déclarer un launchpad bug dans le
+shim package. Cependant, on doit dans tous les cas désactiver le SecureBoot après l’étape Boot Repair.
+Maintenant, on reboot et ça devrait booter sur la clef.
+9. Choisir “Try ...” au lieu de “Installer directement” pour avoir GParted.
+10. Checker qu’on a bien booté en EFI avec
+$ `[ -d /sys/firmware/efi ] && echo "EFI mode" || echo "Legacy mode"`
+
+Partitionner
+===============
+
+Créer les partitions comme choisi au préalable. Faites aussi une Partition EFI de 250MB, pour le for-
+mat choisissez “EFI boot partition”. Si cette option ne s’affiche pas, vérifiez que vous avez booté votre clef
+USB avec le UEFI enabled et si ça marche toujours pas, vérifiez que votre clef USB a été faite avec dd (voir
+http://askubuntu.com/questions/562982/ubuntu-14-04-single-boot-with-uefi-mode-enabled/
+563004#563004).
+
+Se connecter
+============
+
+En wifi, si supporté, sinon en ethernet => avoir un PC qui redirige le wifi + un switch + des cables.
+
+Lancer l'installation
+=================
+
+Choisir “Installation personnalisée” ou “Autre chose”
+Choisir la partition “ext4” que l’on a créer pour installer linux avec comme point de montage “/”
+et la formater de préférence. Si on en a fait une, choisir la partition /home avec le point de montage
+/home et la formater (sauf s’il y a des données dessus (par exemple si c’est une c’est une réinstallation
+de Linux))
+Pour l’installation du Boot Loader, choisissez : la partition de type “EFI” et surtout pas la racine
+du disque dur /dev/sda.
+
+Tester si linux marche
+==================
+
+Terminer l’installation et redémarrer en retirant la clef USB quand c’est demandé. Normalement le
+grub s’affiche, Linux et Windows devraient être affichés. Choisir Linux et checker s’il boot correctement.
+Checker que Linux est bien en EFI avec
+`$ [ -d /sys/firmware/efi ] && echo ‘‘EFI mode’’ || echo ‘‘Legacy mode’’`
+
+Vérifier que windows fonctionne toujours
+==============================
+
+Redémarrer sous windows
+
+Post-install
+============
+
+Retourner sur Linux et checker :
+— Wifi (si nécessaire, rooter une connection via partage de connection USB avec smartphone pour
+télécharger le bon drivers réseau)
+— Son
+— Luminosité
+— ...
+Démarrez “Additionnal drivers” pour installer des drivers supplémentaires (e.g. wifi, carte graphique).
+
+##Drivers graphiques
+To know which are your graphics cards, do
+`$ lspci | grep -e "VGA\|3D\|Display"`
+or
+`$ xrandr --listproviders # may not show cards that are off or for which the driver is not loaded`
+
+##Codecs
+
+To be able to play most audio and video formats, install Ubuntu Restricted Extras
+`$ sudo apt-get install ubuntu-restricted-extras`
+I suggest to also install the unrestricted versions of libavformat and libavcodec so you don’t encounter
+issues with missing codecs when trying to use some video editors or transcoders
+`$ sudo apt-get install libavformat-extra-53 libavcodec-extra-53`
+Encrypted DVD playback : the Medibuntu repository no longer exists and while most packages in
+the archive are obsolete or unnecessary because most are now in the official Ubuntu repository or have
+better equivalents, livdvdcss is still required for playing encrypted DVDs.
+You can enable encrypted DVD playback in Ubuntu 13.10 by using the following commands :
+`$ sudo apt-get install libdvdread4`
+`$ sudo /usr/share/doc/libdvdread4/install-css.sh`
+
+Sources
+=======
+
++(ttp://askubuntu.com/questions/221835/installing-ubuntu-on-a-pre-installed-windows-with-uefi
++ https://help.ubuntu.com/community/UEFI
++ http://askubuntu.com/questions/562982/ubuntu-14-04-single-boot-with-uefi-mode-enabled/
+563004#563004
