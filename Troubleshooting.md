@@ -2,16 +2,20 @@ YOUR COMPUTER BOOTS DIRECTLY TO WINDOWS
 ============================
 
 This is a common problem and if you do not get a GRUB menu , re-installing or repairing grub will
-NOT HELP
+NOT HELP.
+
 Notice the “UEFI Boot Option Priority” or “Boot Option Menu” . Usually Windows is the default
 and Ubuntu (or as in the second picture elementary OS) will be an option.
+
 Once you select Ubuntu on the UEFI boot menu you will then get a grub menu. You should be able
 to boot either Ubuntu or Windows from the grub menu.
+
 Another issue that could make the system boot directly to Windows (without even showing the
 GRUB menu) is if either Windows took hold of the boot manager or after installing Ubuntu, the EFI
 partition was not properly configured for Windows. To solve this, simply go to Windows and open a
 terminal, then type the following (Need Administrative Privileges) :
 `bcdedit /set {bootmgr} path \EFI\ubuntu\grubx64.efi`
+
 This will configure the Windows Boot Manager to take into consideration the GRUB Boot Manager.
 This could still happen even after running the Boot Repair from within Ubuntu. So making sure that
 Windows reads the Ubuntu EFI partition, in case you are using an EFI boot system instead of the old
