@@ -135,5 +135,4 @@ Sources
 
 + http://askubuntu.com/questions/221835/installing-ubuntu-on-a-pre-installed-windows-with-uefi
 + https://help.ubuntu.com/community/UEFI
-+ http://askubuntu.com/questions/562982/ubuntu-14-04-single-boot-with-uefi-mode-enabled/
-563004#563004
++ http://askubuntu.com/questions/562982/ubuntu-14-04-single-boot-with-uefi-mode-enabled/563004#563004
