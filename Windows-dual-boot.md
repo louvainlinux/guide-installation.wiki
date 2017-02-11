@@ -110,19 +110,25 @@ To know which are your graphics cards, do
 or
 `$ xrandr --listproviders # may not show cards that are off or for which the driver is not loaded`
 
-##Codecs
+##Codecs (surtout utile pour lire certains DVDs, optionnel)
 
 To be able to play most audio and video formats, install Ubuntu Restricted Extras
-`$ sudo apt-get install ubuntu-restricted-extras`
+```
+$ sudo apt-get install ubuntu-restricted-extras
+```
 I suggest to also install the unrestricted versions of libavformat and libavcodec so you don’t encounter
 issues with missing codecs when trying to use some video editors or transcoders
-`$ sudo apt-get install libavformat-extra-53 libavcodec-extra-53`
+```
+$ sudo apt-get install libavformat-extra-53 libavcodec-extra-53
+```
 Encrypted DVD playback : the Medibuntu repository no longer exists and while most packages in
 the archive are obsolete or unnecessary because most are now in the official Ubuntu repository or have
 better equivalents, livdvdcss is still required for playing encrypted DVDs.
 You can enable encrypted DVD playback in Ubuntu 13.10 by using the following commands :
-`$ sudo apt-get install libdvdread4`
-`$ sudo /usr/share/doc/libdvdread4/install-css.sh`
+```
+$ sudo apt-get install libdvdread4
+$ sudo /usr/share/doc/libdvdread4/install-css.sh
+```
 
 Sources
 =======
