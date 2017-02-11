@@ -17,7 +17,7 @@ Choix de l'utilisateur
 SWAP: souvent 4GB si assez d'espace disque
 /home séparée ou pas: de préférence, faire /home séparée, si assez d'espace disque (genre 30GB / et 30 GB /home minimum)
 Intérêt: avec un /home séparé, on peut réinstaller facilement sans perdre de données
-4. **Ne pas** chiffrer le home sauf si demande explicite de l'utilisateur (+ de risques de pertes de données)
+4. **Ne pas** chiffrer le `/home` sauf si demande explicite de l'utilisateur (+ de risques de pertes de données)
 
 Faire de la place
 =================
