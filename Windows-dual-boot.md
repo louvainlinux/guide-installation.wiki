@@ -37,10 +37,10 @@ Booter sur la clé
 
 1. Appuyer sur shift quand vous cliquez sur le bouton “Redémarrer” puis aller dans Troubleshoot puis
 UEFI Firmware Settings.
-2. Désactiver secure boot si possible
+2. Désactiver secure boot si possible (pas indispensable, mais ça simplifie le chargement de drivers non-libres et évite parfois des problèmes)
 3. Disable Fast Boot
 4. Le “Boot Mode” doit être en “CSM (Compatibility Support Module) et pas “UEFI Boot”. (C’est
-pour que l’UEFI apparaisse comme un BIOS)
+pour que l’UEFI apparaisse comme un BIOS). (Normalement pas indispensable non plus)
 5. Enable “UEFI Boot”. Il ne faut surtout pas booter en Legacy !
 6. Mettre l’USB en priorité dans l’ordre de Boot. Si l’USB n’est pas proposé, essayer de rebooter après
 avoir désactivé le Secure Boot.
@@ -64,7 +64,7 @@ USB avec le UEFI enabled et si ça marche toujours pas, vérifiez que votre clef
 http://askubuntu.com/questions/562982/ubuntu-14-04-single-boot-with-uefi-mode-enabled/
 563004#563004).
 
-Se connecter
+Se connecter (si nécessaire)
 ============
 
 En wifi, si supporté, sinon en ethernet => avoir un PC qui redirige le wifi + un switch + des cables.
@@ -127,7 +127,7 @@ You can enable encrypted DVD playback in Ubuntu 13.10 by using the following com
 Sources
 =======
 
-+(ttp://askubuntu.com/questions/221835/installing-ubuntu-on-a-pre-installed-windows-with-uefi
++ http://askubuntu.com/questions/221835/installing-ubuntu-on-a-pre-installed-windows-with-uefi
 + https://help.ubuntu.com/community/UEFI
 + http://askubuntu.com/questions/562982/ubuntu-14-04-single-boot-with-uefi-mode-enabled/
 563004#563004
