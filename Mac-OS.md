@@ -6,16 +6,16 @@ Procédure d'installation Linux pour Mac avec Processeur Intel et mono disque du
 
 - Libérer autant d'espace disque que néccessaire avec le gestionnaire de disque Apple et le mettre en "Espace libre" ou "Free Space”. Si ce n’est pas possible, formater en FAT32 (MS-DOS Fat) afin d’éviter de se tromper par après.
 
-- Telecharger l'EFI pour pouvoir choisir l'OS au démarrage sans l'installer:
-	* Pour les versions antérieurs à Yosemite : http://refit.sourceforge.net/
+- Telecharger l'EFI pour pouvoir choisir l'OS au démarrage sans l'installer (pour connaître la version de Mac OS: icône de pomme en haut à gauche de l'écran -> À propos de ce Mac) :
+	* Pour les versions antérieurs à Yosemite (10.10) : http://refit.sourceforge.net/
 
-	* Pour les version supérieurs ou égale à Yosémite: http://sourceforge.net/projects/refind/
+	* Pour les version supérieurs ou égales à Yosémite (10.10) : http://sourceforge.net/projects/refind/
 
 - Décompresser le .zip. Le laisser dans le dossier Downloads.
 
 - Redémarrer en Recovery mode (appuyer sur pomme-R au moment ou il s’allume.)
 
-- Lancer le terminal (Utilities -> Terminal), se rendre dans le dossier décompressé.
+- Lancer le terminal (Utilities -> Terminal), se rendre dans le dossier décompressé (typiquement, /Users/<user>/Downloads).
 	* Taper “csrutils disable” (désactive la protection rootless)
 	* Taper “./refind-install”
 	* Taper “csrutils enable” (si il y a une erreur avec l'activation de csrutils, redémarrer en recovery et recommencer.)
