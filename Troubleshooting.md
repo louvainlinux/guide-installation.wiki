@@ -38,3 +38,13 @@ que boot repair répare tout. Maintenant, rebootez et vous devriez voir Windows 
 En cas de rare problème de boot, partitionnement ou utilisation de vieux disques durs sur de nouvelles
 cartes mères, la solution serait d’utiliser FixParts (http://www.rodsbooks.com/fixparts/) qui résoud
 les problèmes de partitions mal alignés ou autre problèmes de partitionnement.
+
+Drivers Wifi Broadcom 
+===================
+
+Si le wifi ne fonctionne pas, vérifier si c'est une carte Braodcom avec :
+```
+lspci -nn -d 14e4:
+```
+Ensuite suivre les instructions sur (la liste des cartes wifis supportées est régulièrement mise à jour) : 
+http://askubuntu.com/questions/55868/installing-broadcom-wireless-drivers
