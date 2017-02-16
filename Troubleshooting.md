@@ -48,3 +48,8 @@ lspci -nn -d 14e4:
 ```
 Ensuite suivre les instructions sur (la liste des cartes wifis supportées est régulièrement mise à jour) : 
 http://askubuntu.com/questions/55868/installing-broadcom-wireless-drivers
+
+Windows and UTC TIMe
+====================
+
+http://ubuntuhandbook.org/index.php/2016/05/time-differences-ubuntu-1604-windows-10/
