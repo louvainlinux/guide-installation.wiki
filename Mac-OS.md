@@ -29,9 +29,12 @@ Ce guide permet d'installer Linux à coté de Mac OS. L'ordinateur démarrera di
 
 - Suivre la procédure habituelle d'installation jusqu'au choix d'installation
 	- Choisir "Installation personnalisée" ou "Autre chose" (!!! surtout pas une autre option !!!)
-		* Supprimer la partition FAT16 et y mettre root et un peu de swap.
-		* Choisir comme "Boot Loader" la partiton root (en général "/dev/sda4") et surtout pas la racine du disque dur comme sur une installation avec windows ("/dev/sda"). (!!! Very important !!!)
-		* Créer une partion de type BIOS ou BIOS-grub de minimum 1Mb
+		* Supprimer la partition FAT16 créée précédemment
+		* Créer une partition de type BIOS ou BIOS-grub de minimum 1Mb (10Mb c'est bien)
+		* Créer une partition swap comme habituellement (ou non si pas nécessaire ou si trop peu de place)
+		* Créer une partition root (la partition /) avec le reste
+		* Choisir comme "Boot Loader" la partiton root (/) (en général "/dev/sda4" ou "/dev/sda5") et surtout pas la racine du disque dur comme sur une installation avec windows ("/dev/sda"). (!!! Very important !!!)
+
 	- Lancer l'installation
 	- Terminer l'installation de façon classique
 	- Retirer la clé USB
