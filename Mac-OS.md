@@ -18,9 +18,10 @@ Ce guide permet d'installer Linux à coté de Mac OS. L'ordinateur démarrera di
 - Redémarrer en Recovery mode (appuyer sur pomme-R (cmd-R) au moment ou il s’allume.)
 
 - Lancer le terminal (Utilities -> Terminal), se rendre dans le dossier décompressé (typiquement, /Volume/Macintosh\ HD/Users/<user>/Downloads).
-	* Taper “csrutils disable” (désactive la protection rootless)
+	* Taper “csrutil disable” (désactive la protection rootless)
+        * Redémarrer
 	* Taper “./refind-install”
-	* Taper “csrutils enable” (si il y a une erreur avec l'activation de csrutils, redémarrer en recovery et recommencer.)
+	* Taper “csrutil enable” (si il y a une erreur avec l'activation de csrutils, redémarrer en recovery et recommencer.)
 
 - Ensuite on peut booter sur une clef usb. (Il faut peut-être appuyer sur alt ou cmd au démarrage.)
 
