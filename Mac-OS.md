@@ -6,7 +6,7 @@ Ce guide permet d'installer Linux à coté de Mac OS. L'ordinateur démarrera di
 	* Pour vérifier l'état ou le désactiver : Préférences Système -> Sécurité & Vie Privée -> FileVault
 	* Si il est activé, le désactiver et demander aux gens de repasser plus tard (ça prend plusieurs heures. Ils peuvent continuer à utiliser leur ordi, l'allumer et l'éteindre comme ils veulent.)
 
-- Libérer autant d'espace disque que néccessaire avec le gestionnaire de disque Apple et le mettre en "Espace libre" ou "Free Space”. Si ce n’est pas possible, formater en FAT32 (MS-DOS Fat) afin d’éviter de se tromper par après.
+- Libérer autant d'espace disque que néccessaire avec le gestionnaire de disque Apple et le mettre en "Espace libre" ou "Free Space”. Si ce n’est pas possible, formater en FAT32 (MS-DOS Fat) afin d’éviter de se tromper par après. Il faut potentiellement laisser plus d'espace libre qu'avec Windows, vu que Linux ne peux accéder qu'en lecture seule à la partition Mac OS.
 
 - Telecharger l'EFI pour pouvoir choisir l'OS au démarrage sans l'installer (pour connaître la version de Mac OS: icône de pomme en haut à gauche de l'écran -> À propos de ce Mac) :
 	* Pour les versions antérieurs à Yosemite (10.10) : http://refit.sourceforge.net/
