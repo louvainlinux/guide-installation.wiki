@@ -15,7 +15,7 @@ Ce guide permet d'installer Linux à coté de Mac OS. L'ordinateur démarrera di
 
 - Décompresser le .zip. Le laisser dans le dossier Downloads.
 
-- Redémarrer en Recovery mode (appuyer sur pomme-R au moment ou il s’allume.)
+- Redémarrer en Recovery mode (appuyer sur pomme-R (cmd-R) au moment ou il s’allume.)
 
 - Lancer le terminal (Utilities -> Terminal), se rendre dans le dossier décompressé (typiquement, /Volume/Macintosh\ HD/Users/<user>/Downloads).
 	* Taper “csrutils disable” (désactive la protection rootless)
