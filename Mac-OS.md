@@ -1,5 +1,7 @@
 Ce guide permet d'installer Linux à coté de Mac OS, en laissant le choix au démarrage.
 
+- Si ce n'est pas la dernière version (ce guide suppose qu'on utilise Sierra, 10.12) dites bien aux gens que ça pourrait poser problème…
+
 - Si FileVault est activé (souvent le cas) il n'est pas possible de repartitionner.
 	* Pour vérifier l'état ou le désactiver : Préférences Système -> Sécurité & Vie Privée -> FileVault
 	* Si il est activé, le désactiver et demander aux gens de repasser plus tard (ça prend plusieurs heures. Ils peuvent continuer à utiliser leur ordi, l'allumer et l'éteindre comme ils veulent.)
