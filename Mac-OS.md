@@ -1,6 +1,6 @@
 Ce guide permet d'installer Linux à coté de Mac OS, en laissant le choix au démarrage.
 
-- Si ce n'est pas la dernière version (ce guide suppose qu'on utilise Sierra, 10.12) dites bien aux gens que ça pourrait poser problème…
+- Si ce n'est pas la dernière version (ce guide suppose qu'on utilise Sierra, 10.12) dites bien aux gens que ça pourrait poser problème… Je soupçonne que 10.13 va utiliser AFS au lieu de HFS+ comme file system; ça pourrait poser problème.
 
 - Si FileVault est activé (souvent le cas) il n'est pas possible de repartitionner.
 	* Pour vérifier l'état ou le désactiver : Préférences Système -> Sécurité & Vie Privée -> FileVault
