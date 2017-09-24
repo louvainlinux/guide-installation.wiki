@@ -39,8 +39,6 @@ Booter sur la clé
 UEFI Firmware Settings.
 2. Désactiver secure boot si possible (pas indispensable, mais ça simplifie le chargement de drivers non-libres et évite parfois des problèmes)
 3. Disable Fast Boot
-4. Le “Boot Mode” doit être en “CSM (Compatibility Support Module) et pas “UEFI Boot”. (C’est
-pour que l’UEFI apparaisse comme un BIOS). (Normalement pas indispensable non plus)
 5. Enable “UEFI Boot”. Il ne faut surtout pas booter en Legacy !
 6. Mettre l’USB en priorité dans l’ordre de Boot. Si l’USB n’est pas proposé, essayer de rebooter après
 avoir désactivé le Secure Boot.
