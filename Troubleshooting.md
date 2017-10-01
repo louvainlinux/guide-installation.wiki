@@ -53,3 +53,8 @@ Windows and UTC TIMe
 ====================
 
 http://ubuntuhandbook.org/index.php/2016/05/time-differences-ubuntu-1604-windows-10/
+
+Boot directly windows (ACER)
+============================
+
+Ajouter boot entry dans l'UEFI. (avec secure boot reactivé).
