@@ -77,18 +77,18 @@ de Linux))
 Pour l’installation du Boot Loader, choisissez : la partition de type “EFI” et surtout pas la racine
 du disque dur /dev/sda.
 
-Tester si linux marche
+Vérifier que windows marche toujours
+==============================
+
+Redémarrer sous windows
+
+Tester si linux court
 ==================
 
 Terminer l’installation et redémarrer en retirant la clef USB quand c’est demandé. Normalement le
 grub s’affiche, Linux et Windows devraient être affichés. Choisir Linux et checker s’il boot correctement.
 Checker que Linux est bien en EFI avec
 `$ [ -d /sys/firmware/efi ] && echo ‘‘EFI mode’’ || echo ‘‘Legacy mode’’`
-
-Vérifier que windows fonctionne toujours
-==============================
-
-Redémarrer sous windows
 
 Post-install
 ============
