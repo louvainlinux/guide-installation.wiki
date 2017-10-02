@@ -58,3 +58,8 @@ Boot directly windows (ACER)
 ============================
 
 Ajouter boot entry dans l'UEFI. (avec secure boot reactivé).
+
+SSD is not visible from Ubuntu Live
+===================================
+
+Check BIOS settings, disks should be AHCI (not RAID On)
