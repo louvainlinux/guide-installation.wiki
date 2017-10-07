@@ -13,9 +13,10 @@ Choix de l'utilisateur
 ====================
 
 1. Distro: dire qu'on installe ubuntu
-2. Taille de l'install: pour `/`: minimum 10 GB, mais très short 50GB est bien.
-SWAP: souvent 4GB si assez d'espace disque
-/home séparée ou pas: de préférence, faire /home séparée, si assez d'espace disque (genre 30GB / et 30 GB /home minimum)
+2. Taille de l'install: 
+a) pour `/`: minimum 16 GB, mais très short 50GB est bien (l'intérêt de cette partition est d'y installer l'OS).
+b) SWAP: souvent 4GB si assez d'espace disque (Permet d'étendre la RAM de l'ordinateur lorsque celui-ci en a besoin)
+c) /home séparée ou pas: de préférence, faire /home séparée, si assez d'espace disque (genre 30GB / et 30 GB /home minimum)
 Intérêt: avec un /home séparé, on peut réinstaller facilement sans perdre de données
 4. **Ne pas** chiffrer le `/home` sauf si demande explicite de l'utilisateur (+ de risques de pertes de données)
 
@@ -29,8 +30,9 @@ Faire de la place
 Préparer windows
 ===============
 
-1. Désactiver le fast boot: à faire depuis windows ! `Control panel -> Power Options -> Choose what the power button does -> Change settings that are currently unavailable` (`Panneau de configuration -> Choisir les options d'alimentation -> Choisir ce que le bouton fait -> Changer les options non-disponibles`.
-2. Désactiver hibernation: `powercfg.exe -h off`
+1. A faire depuis Windows même : 
+a. Désactiver le fast boot: pour cela suivez les indications suivantes : `Control panel -> Power Options -> Choose what the power button does -> Change settings that are currently unavailable` (`Panneau de configuration -> Choisir les options d'alimentation -> Choisir ce que le bouton fait -> Changer les options non-disponibles`.
+b. Désactiver hibernation: Aller dans le CMD* (ou Invite de commande) en tant qu'administrateur (pour se faire : un clique droit sur l'icône du cmd puis sélectionnez "lancer en tant qu'administrateur") puis écrivez dedans`powercfg.exe -h off`
 
 Booter sur la clé
 =================
@@ -38,7 +40,7 @@ Booter sur la clé
 1. Appuyer sur shift quand vous cliquez sur le bouton “Redémarrer” puis aller dans Troubleshoot puis
 UEFI Firmware Settings.
 2. Désactiver secure boot si possible (pas indispensable, mais ça simplifie le chargement de drivers non-libres et évite parfois des problèmes)
-3. Disable Fast Boot
+3. Disable Fast Boot : Vérifier si le Fast Boot est bien désactivé, il arrive que même si on le désactive à partir de windows, il reste quand même activé dans l'UEFI.
 6. Mettre l’USB en priorité dans l’ordre de Boot. Si l’USB n’est pas proposé, essayer de rebooter après
 avoir désactivé le Secure Boot.
 7. Il se peut qu’il faille créer la Boot Entry soi-même (e.g. ASUS), pour cela, il faut le faire pointer vers
@@ -69,12 +71,12 @@ En wifi, si supporté, sinon en ethernet => avoir un PC qui redirige le wifi + u
 Lancer l'installation
 =================
 
-Choisir “Installation personnalisée” ou “Autre chose”
-Choisir la partition “ext4” que l’on a créer pour installer linux avec comme point de montage “/”
+1. Choisir “Installation personnalisée” ou “Autre chose”
+2.Choisir la partition “ext4” que l’on a créer pour installer linux avec comme point de montage “/”
 et la formater de préférence. Si on en a fait une, choisir la partition /home avec le point de montage
 /home et la formater (sauf s’il y a des données dessus (par exemple si c’est une c’est une réinstallation
 de Linux))
-Pour l’installation du Boot Loader, choisissez : la partition de type “EFI” et surtout pas la racine
+3.Pour l’installation du Boot Loader, choisissez : la partition de type “EFI” et surtout pas la racine
 du disque dur /dev/sda.
 
 Vérifier que windows marche toujours
@@ -82,7 +84,7 @@ Vérifier que windows marche toujours
 
 Redémarrer sous windows
 
-Tester si linux court
+Tester si linux démarre correctement
 ==================
 
 Terminer l’installation et redémarrer en retirant la clef USB quand c’est demandé. Normalement le
