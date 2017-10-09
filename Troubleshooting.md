@@ -49,10 +49,15 @@ lspci -nn -d 14e4:
 Ensuite suivre les instructions sur (la liste des cartes wifis supportées est régulièrement mise à jour) : 
 http://askubuntu.com/questions/55868/installing-broadcom-wireless-drivers
 
-Windows and UTC TIMe
+Windows and UTC Time
 ====================
 
 http://ubuntuhandbook.org/index.php/2016/05/time-differences-ubuntu-1604-windows-10/
+
+In brief
+```
+reg add "HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\TimeZoneInformation" /v RealTimeIsUniversal /d 1 /t REG_DWORD /f
+```
 
 Boot directly windows (ACER)
 ============================
