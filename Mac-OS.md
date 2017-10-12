@@ -1,6 +1,16 @@
 Ce guide permet d'installer Linux à coté de Mac OS, en laissant le choix au démarrage.
 
-- Si ce n'est pas la dernière version (ce guide suppose qu'on utilise Sierra, 10.12) dites bien aux gens que ça pourrait poser problème… Je soupçonne que 10.13 va utiliser AFS au lieu de HFS+ comme file system; ça pourrait poser problème.
+# Infos utiles
+- Ce guide a été écrit pour Mac OS X Sierre, 10.12. Son successeur, High Sierre (10.13) convertit automatiquement le volume root de Mac OS de HFS+ vers APFS. On n'a pas encore testé d'installer Linux sur 10.13. En tout cas, il sera impossible de lire la partition Mac OS depuis Linux (pour le moment).
+
+- Depuis Linux, il est possible de **lire** les partitions HFS+. Pour écrire, il faut un workaround que je ne recommande pas. Depuis Mac OS, c'est difficile de lire des partitions ext4. Il existe des programmes payants ou des softs gratuits (qui fonctionnent avec OS X Fuse…) mais rien de super fiable. => Le plus simple est de faire une partition FAT 32 séparée pour transférer des données de Mac OS à Linux et inversement.
+
+- Après installation, l'ordi démarrera directement sous Linux. Pour démarrer sous Mac OS, il faudra appuyer sur 'alt' lors du démarrage.
+
+- Voici une [liste des combinaisons de touches](https://korben.info/liste-touches-clavier-demarrage-imac-mac-macbook-macos.html) disponible au démarrage. Hint : vous pouvez garder les touches enfoncées, pas besoin d'appuyer 
+mille fois dessus comme Mr Bean.
+
+# Step by step
 
 - Si FileVault est activé (souvent le cas) il n'est pas possible de repartitionner.
 	* Pour vérifier l'état ou le désactiver : Préférences Système -> Sécurité & Vie Privée -> FileVault
