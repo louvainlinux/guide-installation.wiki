@@ -1,7 +1,7 @@
 Ce guide permet d'installer Linux à coté de Mac OS, en laissant le choix au démarrage.
 
 # Infos utiles
-- Ce guide a été écrit pour Mac OS X Sierre, 10.12. Son successeur, High Sierre (10.13) convertit automatiquement le volume root de Mac OS de HFS+ vers APFS. On n'a pas encore testé d'installer Linux sur 10.13. En tout cas, il sera impossible de lire la partition Mac OS depuis Linux (pour le moment).
+- Ce guide a été écrit pour Mac OS X Sierre, 10.12. Son successeur, High Sierre (10.13) convertit parfois le volume root de Mac OS de HFS+ vers APFS lors de la mise à jour. On n'a pas encore testé d'installer Linux sur 10.13. En tout cas, il sera impossible de lire la partition Mac OS depuis Linux (pour le moment).
 
 - Depuis Linux, il est possible de **lire** les partitions HFS+. Pour écrire, il faut un workaround que je ne recommande pas. Depuis Mac OS, c'est difficile de lire des partitions ext4. Il existe des programmes payants ou des softs gratuits (qui fonctionnent avec OS X Fuse…) mais rien de super fiable. => Le plus simple est de faire une partition FAT 32 séparée pour transférer des données de Mac OS à Linux et inversement.
 
