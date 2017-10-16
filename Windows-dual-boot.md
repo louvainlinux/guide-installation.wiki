@@ -26,11 +26,12 @@ Faire de la place
 1. S'assurer d'avoir de la place sur le disque dur
 2. Réduire la partition via "Gestionnaire de Disques" (diskmgmt / compmgmt.msc)
 3. Si ça ne fonctionne pas alors qu'il y a de la place sur le disque dur, essayer une défragmentation/optimisation (peut être *très* long)
-P.S. : dans le cas où le Gestionnaire de disque de Windows bug (affiche moins de mémoire disponible qu'il devrait en avoir), continuer l'installation comme si de rien n'était, puis démarrer sur Ubuntu et faire la partition à partir de GParted (se trouve dans la page de recherche d'Ubuntu très facilement). 
+4. dans le cas où le Gestionnaire de disque de Windows bug (affiche moins de mémoire disponible qu'il devrait en avoir), continuer l'installation comme si de rien n'était, puis démarrer sur Ubuntu et faire la partition à partir de GParted (se trouve dans la page de recherche d'Ubuntu très facilement). 
 Préparer windows
 ===============
 
 1. A faire depuis Windows même : 
+
 a. Désactiver le fast boot: pour cela suivez les indications suivantes : `Control panel -> Power Options -> Choose what the power button does -> Change settings that are currently unavailable` (`Panneau de configuration -> Choisir les options d'alimentation -> Choisir ce que le bouton fait -> Changer les options non-disponibles`.
 b. Désactiver hibernation: Aller dans le CMD* (ou Invite de commande) en tant qu'administrateur (pour se faire : un clique droit sur l'icône du cmd puis sélectionnez "lancer en tant qu'administrateur") puis écrivez dedans`powercfg.exe -h off`
 
