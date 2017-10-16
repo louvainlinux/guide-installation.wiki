@@ -28,6 +28,7 @@ Faire de la place
 3. Si ça ne fonctionne pas alors qu'il y a de la place sur le disque dur, essayer une défragmentation/optimisation (peut être *très* long)
 4. dans le cas où le Gestionnaire de disque de Windows bug (affiche moins de mémoire disponible qu'il devrait en avoir), continuer l'installation comme si de rien n'était, puis démarrer sur Ubuntu et faire la partition à partir de GParted (se trouve dans la page de recherche d'Ubuntu très facilement). 
 Préparer windows
+
 ===============
 
 1. A faire depuis Windows même : 
