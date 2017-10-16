@@ -77,7 +77,8 @@ Lancer l'installation
 2.Choisir la partition “ext4” que l’on a créer pour installer linux avec comme point de montage “/”
 et la formater de préférence. Si on en a fait une, choisir la partition /home avec le point de montage
 /home et la formater (sauf s’il y a des données dessus (par exemple si c’est une c’est une réinstallation
-de Linux))
+de Linux)).  
+Attention Important : Choisir comme type principal "primaire" si l'ordinateur à un EUFI, "Logique" si l'ordinateur à un BIOS.
 3.Pour l’installation du Boot Loader, choisissez : la partition de type “EFI” et surtout pas la racine
 du disque dur /dev/sda.
 
