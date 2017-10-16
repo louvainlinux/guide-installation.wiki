@@ -26,7 +26,7 @@ Faire de la place
 1. S'assurer d'avoir de la place sur le disque dur
 2. Réduire la partition via "Gestionnaire de Disques" (diskmgmt / compmgmt.msc)
 3. Si ça ne fonctionne pas alors qu'il y a de la place sur le disque dur, essayer une défragmentation/optimisation (peut être *très* long)
-
+P.S. : dans le cas où le Gestionnaire de disque de Windows bug (affiche moins de mémoire disponible qu'il devrait en avoir), continuer l'installation comme si de rien n'était, puis démarrer sur Ubuntu et faire la partition à partir de GParted (se trouve dans la page de recherche d'Ubuntu très facilement). 
 Préparer windows
 ===============
 
