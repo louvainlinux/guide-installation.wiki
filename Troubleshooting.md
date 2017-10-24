@@ -68,3 +68,6 @@ SSD is not visible from Ubuntu Live
 ===================================
 
 Check BIOS settings, disks should be AHCI (not RAID On)
+
+If switching SATA mode, this might render windows 10 unable to boot. Prior to chaing the mode, follow this guide
+<https://triplescomputers.com/blog/uncategorized/solution-switch-windows-10-from-raidide-to-ahci-operation/>
