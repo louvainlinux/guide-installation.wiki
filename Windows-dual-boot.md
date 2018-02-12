@@ -13,6 +13,7 @@ Choix de l'utilisateur
 ====================
 
 1. Distro: dire qu'on installe ubuntu
+1.bis Regarder disques dur/SSD (utilisation & taille): `diskmgmt.msc`
 2. Taille de l'install: 
 a) pour `/`: minimum 16 GB, mais très short 50GB est bien (l'intérêt de cette partition est d'y installer l'OS).
 b) SWAP: souvent 4GB si assez d'espace disque (Permet d'étendre la RAM de l'ordinateur lorsque celui-ci en a besoin)
