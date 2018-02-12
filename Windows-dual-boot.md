@@ -15,8 +15,9 @@ Choix de l'utilisateur
 1. Distro: dire qu'on installe ubuntu
 1.bis Regarder disques dur/SSD (utilisation & taille): Touche Windows+R, puis `diskmgmt.msc`
 2. Taille de l'install: 
-a) pour `/`: minimum 16 GB, mais très short 50GB est bien (l'intérêt de cette partition est d'y installer l'OS).
+a) pour `/`: minimum 16 GB, mais très short 30GB est bien (l'intérêt de cette partition est d'y installer l'OS).
 b) SWAP: souvent 4GB si assez d'espace disque (Permet d'étendre la RAM de l'ordinateur lorsque celui-ci en a besoin)
+Taille de la ram ? Si bcp ( usage normal : 8 gig ça suffit) -> Pas besoin de swap
 c) /home séparée ou pas: de préférence, faire /home séparée, si assez d'espace disque (genre 30GB / et 30 GB /home minimum)
 Intérêt: avec un /home séparé, on peut réinstaller facilement sans perdre de données
 4. **Ne pas** chiffrer le `/home` sauf si demande explicite de l'utilisateur (+ de risques de pertes de données)
