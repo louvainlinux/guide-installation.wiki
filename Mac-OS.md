@@ -27,9 +27,10 @@ mille fois dessus comme Mr Bean.
 
 - Redémarrer en Recovery mode (appuyer sur pomme-R (=cmd-R) au moment ou il s’allume.)
 
-- Lancer le terminal (Utilities -> Terminal), se rendre dans le dossier décompressé (typiquement, `/Volume/Macintosh\ HD/Users/<user>/Downloads`).
+- Lancer le terminal (Utilities -> Terminal), se rendre dans le dossier décompressé (typiquement, `/Volumes/Macintosh\ HD/Users/<user>/Downloads`).
 	* Taper `csrutil disable` (désactive la protection rootless)
 	* Redémarrer, toujours en recovery mode
+        *taper cd /refind...(rentrer le nom de l'archive)
 	* Taper `./refind-install`
 
 - Ensuite on peut booter sur une clef usb. (Il faut peut-être appuyer sur alt ou cmd au démarrage.)
