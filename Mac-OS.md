@@ -16,7 +16,9 @@ mille fois dessus comme Mr Bean.
 	* Pour vérifier l'état ou le désactiver : Préférences Système -> Sécurité & Vie Privée -> FileVault
 	* Si il est activé, le désactiver et demander aux gens de repasser plus tard (ça prend plusieurs heures. Ils peuvent continuer à utiliser leur ordi, l'allumer et l'éteindre comme ils veulent.)
 
-- Libérer autant d'espace disque que néccessaire avec le gestionnaire de disque Apple et le mettre en "Espace libre" ou "Free Space”. Pour ce faire, cliquer sur le disque (en général, le plus haut et contient "APPLE" dans le nom.) puis sur "partitionner". Formater en FAT32 (MS-DOS Fat) afin de reconnaître facilement par après. Il faut potentiellement laisser plus d'espace libre qu'avec Windows, vu que Linux ne peut accéder qu'en lecture seule à la partition Mac OS.
+- Libérer autant d'espace disque que néccessaire avec le gestionnaire de disque Apple et le mettre en "Espace libre" ou "Free Space”. Pour ce faire, cliquer sur le disque (en général, le plus haut et contient "APPLE" dans le nom.) puis sur "partitionner". Formater en FAT32 (MS-DOS Fat) afin de reconnaître facilement par après. Il faut potentiellement laisser plus d'espace libre qu'avec Windows, vu que Linux ne peut accéder qu'en lecture seule à la partition Mac OS. 
+
+- Si une erreur 49153 apparait pendant le partitionnement, cela est du à Time Machine. Pour cela il faut désactiver les backups automatiques dans Time Machine et supprimer les snapshots avec la commande `tmutil thinlocalsnapshots / 9999999999999999`. Recommencer le partitionnement après avoir exécuté la commande.
 
 - Telecharger l'EFI pour pouvoir choisir l'OS au démarrage sans l'installer (pour connaître la version de Mac OS: icône de pomme en haut à gauche de l'écran -> À propos de ce Mac) :
 	* Pour les versions antérieurs à Yosemite (10.10) : http://refit.sourceforge.net/
