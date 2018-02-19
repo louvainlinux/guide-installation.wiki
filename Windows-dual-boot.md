@@ -44,7 +44,7 @@ Si il y a deux disques durs/SSD
 
 Mettre de préférence le `/` sur le SSD (20 à 50 GB) et mettre le `/home` sur le disque dur.
 
-Dans tous les cas, mettre le support de boot sur le même périphérique que windows (donc habituellement sur le SSD). Pour un UEFI, ça veut dire utiliser la partition EFI de windows ou bien créer une nouvelle partition UEFI sur le même périphérique que celle de windows. Pour un BIOS ("legacy"), ça veut dire mettre le `/boot` sur ce périphérique, et mettre ce périphérique comme boot pour grub (donc choisir `/dev/sda` ou `/dev/sdb` ou ..., et pas une partition (donc pas de `/dev/sda1`).
+Dans tous les cas, mettre le support de boot sur le même périphérique que windows (donc habituellement sur le SSD). Pour un UEFI, ça veut dire utiliser la partition EFI de Windows ou bien créer une nouvelle partition UEFI sur le même périphérique que celle de Windows. Pour un BIOS ("legacy"), ça veut dire mettre le `/boot` sur ce périphérique, et mettre ce périphérique comme boot pour grub (donc choisir `/dev/sda` ou `/dev/sdb` ou ..., et pas une partition (donc pas de `/dev/sda1`).
 
 Booter sur la clé
 =================
@@ -53,7 +53,7 @@ Booter sur la clé
 UEFI Firmware Settings.
 2. Désactiver secure boot si possible (pas indispensable, mais ça simplifie le chargement de drivers non-libres et évite parfois des problèmes)
 3. Disable Fast Boot : Vérifier si le Fast Boot est bien désactivé, il arrive que même si on le désactive à partir de windows, il reste quand même activé dans l'UEFI.
-6. Mettre l’USB en priorité dans l’ordre de Boot. Si l’USB n’est pas proposé, essayer de rebooter après
+6. Mettre la clé USB en priorité dans l’ordre de Boot. Si l’USB n’est pas proposé, essayer de rebooter après
 avoir désactivé le Secure Boot.
 7. Il se peut qu’il faille créer la Boot Entry soi-même (e.g. ASUS), pour cela, il faut le faire pointer vers
 /boot/BOOTx86_64.efi.
@@ -69,8 +69,7 @@ $ `[ -d /sys/firmware/efi ] && echo "EFI mode" || echo "Legacy mode"`
 Partitionner
 ===============
 
-Créer les partitions comme choisi au préalable. Faites aussi une Partition EFI de 250MB, pour le for-
-mat choisissez “EFI boot partition”. Si cette option ne s’affiche pas, vérifiez que vous avez booté votre clef
+Créer les partitions comme choisi au préalable. Faites aussi une Partition EFI de 250MB, pour le format choisissez “EFI boot partition”. Si cette option ne s’affiche pas, vérifiez que vous avez booté votre clef
 USB avec le UEFI enabled et si ça marche toujours pas, vérifiez que votre clef USB a été faite avec dd (voir
 http://askubuntu.com/questions/562982/ubuntu-14-04-single-boot-with-uefi-mode-enabled/
 563004#563004).
@@ -84,13 +83,14 @@ Lancer l'installation
 =================
 
 1. Choisir “Installation personnalisée” ou “Autre chose”
-2.Choisir la partition “ext4” que l’on a créer pour installer linux avec comme point de montage “/”
+2. Choisir la partition “ext4” que l’on a créer pour installer linux avec comme point de montage “/”
 et la formater de préférence. Si on en a fait une, choisir la partition /home avec le point de montage
 /home et la formater (sauf s’il y a des données dessus (par exemple si c’est une c’est une réinstallation
 de Linux)).  
 Attention Important : Choisir comme type principal "primaire" si l'ordinateur à un EUFI, "Logique" si l'ordinateur à un BIOS.
-3.Pour l’installation du Boot Loader, choisissez : la partition de type “EFI” et surtout pas la racine
+3. Pour l’installation du Boot Loader, choisissez : la partition de type “EFI” et surtout pas la racine
 du disque dur /dev/sda.
+4. /!\ Ne pas utiliser la touche CAPS LOCK pour le mdp sur Ubuntu, son comportement semble parfois être bugué (elle ne fait pas la même chose que Shift gauche comme attendu). Utiliser la touche Shift à la place, ça évite de devoir reset le mot de passe ensuite !
 
 Vérifier que windows marche toujours
 ==============================
