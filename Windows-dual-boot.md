@@ -29,6 +29,7 @@ Préparer windows
 
 a. Désactiver le fast boot: pour cela suivez les indications suivantes : `Control panel -> Power Options -> Choose what the power button does -> Change settings that are currently unavailable` (`Panneau de configuration -> Choisir les options d'alimentation -> Choisir ce que le bouton fait -> Changer les options non-disponibles`.
 b. Désactiver hibernation: Aller dans le CMD* (ou Invite de commande) en tant qu'administrateur (pour se faire : un clique droit sur l'icône du cmd puis sélectionnez "lancer en tant qu'administrateur") puis écrivez dedans`powercfg.exe -h off`
+c. Mettre l'horloge en UTC (voir plus bas "Horloge: mauvaise heure dans Windows")
 
 Faire de la place
 =================
@@ -115,31 +116,32 @@ télécharger le bon drivers réseau)
 — ...
 Démarrez “Additionnal drivers” pour installer des drivers supplémentaires (e.g. wifi, carte graphique).
 
-##Drivers graphiques
+Horloge: mauvaise heure dans Windows
+------------------------------------
+
+Toutes les infos sont sur https://wiki.archlinux.org/index.php/Time#Time_standard
+
+En résumé: si Windows >= 7 et Ubuntu >= 16.04, Windows est par défaut en localtime et ubuntu en UTC. Cela pose problème quand on passe de l'un à l'autre. Pour éviter, deux solutions: mettre Ubuntu en localtime ou windows en UTC. Mettre ubuntu en localtime pose souvent des problèmes (ex.: changement d'heure, les 2 OS changent l'heure, ou changement de fuseau horaire...). Il vaut mieux passer Windows en UTC pour cela:
+executer dans `cmd.exe`, en tant qu'administrateur:
+```
+reg add "HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\TimeZoneInformation" /v RealTimeIsUniversal /d 1 /t REG_DWORD /f
+```
+(on peut aussi ouvrir regedit et ajouter la clé "à la main".
+
+Si cela ne marche pas, remplacer `DWORD` par `QWORD` (ce serait peut-être le cas sur les Windows 10, 64 bits).
+
+(Détails sur https://wiki.archlinux.org/index.php/Time#UTC_in_Windows)
+
+Drivers graphiques
+------------------
+
 To know which are your graphics cards, do
 `$ lspci | grep -e "VGA\|3D\|Display"`
 or
 `$ xrandr --listproviders # may not show cards that are off or for which the driver is not loaded`
 
-##Codecs (surtout utile pour lire certains DVDs, optionnel)
 
-To be able to play most audio and video formats, install Ubuntu Restricted Extras
-```
-$ sudo apt-get install ubuntu-restricted-extras
-```
-I suggest to also install the unrestricted versions of libavformat and libavcodec so you don’t encounter
-issues with missing codecs when trying to use some video editors or transcoders
-```
-$ sudo apt-get install libavformat-extra-53 libavcodec-extra-53
-```
-Encrypted DVD playback : the Medibuntu repository no longer exists and while most packages in
-the archive are obsolete or unnecessary because most are now in the official Ubuntu repository or have
-better equivalents, livdvdcss is still required for playing encrypted DVDs.
-You can enable encrypted DVD playback in Ubuntu 13.10 by using the following commands :
-```
-$ sudo apt-get install libdvdread4
-$ sudo /usr/share/doc/libdvdread4/install-css.sh
-```
+
 
 Sources
 =======
