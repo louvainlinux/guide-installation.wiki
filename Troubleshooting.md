@@ -39,6 +39,13 @@ En cas de rare problème de boot, partitionnement ou utilisation de vieux disque
 cartes mères, la solution serait d’utiliser FixParts (http://www.rodsbooks.com/fixparts/) qui résoud
 les problèmes de partitions mal alignés ou autre problèmes de partitionnement.
 
+Si le grub repair ne fonctionne pas et renvoie une erreur concernant le boot loader, changer le BootOrder avec efibootmgr:
+
+```
+sudo efibootmgr -o [BootOrder]
+```
+( https://askubuntu.com/questions/485261/change-boot-order-using-efibootmgr )
+
 Drivers Wifi Broadcom 
 ===================
 
