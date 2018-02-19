@@ -38,6 +38,12 @@ Faire de la place
 3. Si ça ne fonctionne pas alors qu'il y a de la place sur le disque dur, essayer une défragmentation/optimisation (peut être *très* long)
 4. dans le cas où le Gestionnaire de disque de Windows bug (affiche moins de mémoire disponible qu'il devrait en avoir), continuer l'installation comme si de rien n'était, puis démarrer sur Ubuntu et faire la partition à partir de GParted (se trouve dans la page de recherche d'Ubuntu très facilement). 
 
+Si il y a deux disques durs/SSD
+-------------------------------
+
+Mettre de préférence le `/` sur le SSD (20 à 50 GB) et mettre le `/home` sur le disque dur.
+
+Dans tous les cas, mettre le support de boot sur le même périphérique que windows (donc habituellement sur le SSD). Pour un UEFI, ça veut dire utiliser la partition EFI de windows ou bien créer une nouvelle partition UEFI sur le même périphérique que celle de windows. Pour un BIOS ("legacy"), ça veut dire mettre le `/boot` sur ce périphérique, et mettre ce périphérique comme boot pour grub (donc choisir `/dev/sda` ou `/dev/sdb` ou ..., et pas une partition (donc pas de `/dev/sda1`).
 
 Booter sur la clé
 =================
