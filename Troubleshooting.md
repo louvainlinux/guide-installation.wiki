@@ -78,3 +78,10 @@ Check BIOS settings, disks should be AHCI (not RAID On)
 
 If switching SATA mode, this might render windows 10 unable to boot. Prior to chaing the mode, follow this guide
 <https://triplescomputers.com/blog/uncategorized/solution-switch-windows-10-from-raidide-to-ahci-operation/>
+
+LA LIVE USB UBUNTU CRASH/ECRAN NOIR PENDANT CHARGEMENT
+=======================================================
+Vérifier si la personne possède une carte NVIDIA, parfois, certaines cartes ne sont pas compatibles.
+Si oui, aller dans le grub de la live usb, sélectionner l'entrée ubuntu, et appuyer sur 'e'.
+Dans le fichier de config grub, modifier les paramètres de boot. Aller à la ligne ou il y a 'quietsplash', et juste avant les '---', ajouter 'nomodeset'. Parfois, la résolution du bureau sera peu élevée, c'est normal.
+Ensuite, durant l'installation, choisir les driver propriétaires nvidia. (Attention à quand même essayer d'utiliser les driver 'nouveau' en post-install, car ils consomment moins de batterie; ils éteignent automatiquement la carte lorsqu'elle n'est pas utilisée).
