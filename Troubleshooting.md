@@ -85,3 +85,9 @@ Vérifier si la personne possède une carte NVIDIA, parfois, certaines cartes ne
 Si oui, aller dans le grub de la live usb, sélectionner l'entrée ubuntu, et appuyer sur 'e'.
 Dans le fichier de config grub, modifier les paramètres de boot. Aller à la ligne ou il y a 'quietsplash', et juste avant les '---', ajouter 'nomodeset'. Parfois, la résolution du bureau sera peu élevée, c'est normal.
 Ensuite, durant l'installation, choisir les driver propriétaires nvidia. (Attention à quand même essayer d'utiliser les driver 'nouveau' en post-install, car ils consomment moins de batterie; ils éteignent automatiquement la carte lorsqu'elle n'est pas utilisée).
+
+
+Le trachpad ne marche pas sur les acers
+=======================================
+- Aller dans le bios et changer le trackpad de "advanced" à "basic"
+- Si le trackpad ne marche toujours pas, appyer sur fn + f7 dans Ubuntu
