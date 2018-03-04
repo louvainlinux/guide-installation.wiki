@@ -91,3 +91,10 @@ Le trachpad ne marche pas sur les acers
 =======================================
 - Aller dans le bios et changer le trackpad de "advanced" à "basic"
 - Si le trackpad ne marche toujours pas, appyer sur fn + f7 dans Ubuntu
+
+La paneau wifi se freeze au premier lancement
+===============================================
+Si tout le panneau de config se freeze au premier lancement, killer le panneau de confgi et le relancer, en général ca na se produit qu'une fois
+- ouvrir un terminall
+- taper killall gnome-control-center
+
