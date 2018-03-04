@@ -69,7 +69,13 @@ reg add "HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\TimeZoneInformation
 Boot directly windows (ACER)
 ============================
 
-Ajouter boot entry dans l'UEFI. (avec secure boot reactivé).
+Ajouter boot entry dans l'UEFI. (avec secure boot reactivé). 
+
+Ubuntu entry non-bootable (Acer)
+=================================
+Pour pouvoir le faire , il faut mettre un mot  de passe au bios puis aller dans les settings du bios et aller signer à la main la bootentry d'ubuntu. 
+
+
 
 SSD is not visible from Ubuntu Live
 ===================================
