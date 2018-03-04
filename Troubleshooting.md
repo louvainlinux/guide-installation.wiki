@@ -104,3 +104,13 @@ Si tout le panneau de config se freeze au premier lancement, killer le panneau d
 - ouvrir un terminall
 - taper killall gnome-control-center
 
+Casser mot de passe ubuntu
+===========================
+
+- Booter en live depuis une clef usb
+- Monter la partition sur lequel est installé le ubuntu cible dans  un dossier (pour voir les diskes, lsblk)
+- faire ```sudo chroot <le dossier>```
+- faire ```passwd <utilisateur qui a oublié son mot de passe>```
+- taper et répeter le nouveau mot de passe
+- ```exit``` & ```reboot```
+
