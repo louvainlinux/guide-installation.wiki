@@ -92,22 +92,6 @@ Si oui, aller dans le grub de la live usb, sélectionner l'entrée ubuntu, et ap
 Dans le fichier de config grub, modifier les paramètres de boot. Aller à la ligne ou il y a 'quietsplash', et juste avant les '---', ajouter 'nomodeset'. Parfois, la résolution du bureau sera peu élevée, c'est normal.
 Ensuite, durant l'installation, choisir les driver propriétaires nvidia. (Attention à quand même essayer d'utiliser les driver 'nouveau' en post-install, car ils consomment moins de batterie; ils éteignent automatiquement la carte lorsqu'elle n'est pas utilisée).
 
-FREEZE DU CLAVIER ET DE LA SOURIS SUR LE GESTIONNAIRE DE SESSIONS
-=================================================================
-Ce problème peut aussi arriver lors d'un démarrage avec une LiveUSB.
-Redémarrer la machine, appuyer la touche "e" quand la fenêtre de Grub apparait. Ajouter l'option "nomodeset" devant "quiet splash". Appuyer sur F10.
-Pour ne pas réitérer cette manip à chaque allumage du PC, il faut rajouter cette option dans le fichier `/etc/default/grub` . Pour cela:
-`sudo vim /etc/default/grub`
-Et on rajoute `nomodeset` à la ligne `GRUB_CMDLINE_LINUX_DEFAULT`.
-`GRUB_DEFAULT=0`
-`GRUB_HIDDEN_TIMEOUT=0`
-`GRUB_HIDDEN_TIMEOUT_QUIET=true`
-`GRUB_TIMEOUT=5`
-`GRUB_DISTRIBUTOR=`lsb_release -i -s 2> /dev/null || echo Debian``
-`GRUB_CMDLINE_LINUX_DEFAULT="quiet splash nomodeset"`
-`GRUB_CMDLINE_LINUX=""`
-Sauvegarder le fichier et quitter, updater Grub ensuite.
-`sudo update-grub`
 
 CLAVIER ET TOUCHPAD BLOQUÉS
 ===========================
