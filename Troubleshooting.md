@@ -99,12 +99,19 @@ Pour ne pas réitérer cette manip à chaque allumage du PC, il faut rajouter ce
 `sudo vim /etc/default/grub`
 Et on rajoute `nomodeset` à la ligne `GRUB_CMDLINE_LINUX_DEFAULT`.
 `GRUB_DEFAULT=0`
+
 `GRUB_HIDDEN_TIMEOUT=0`
+
 `GRUB_HIDDEN_TIMEOUT_QUIET=true`
+
 `GRUB_TIMEOUT=5`
+
 `GRUB_DISTRIBUTOR=`lsb_release -i -s 2> /dev/null || echo Debian``
+
 `GRUB_CMDLINE_LINUX_DEFAULT="quiet splash nomodeset"`
+
 `GRUB_CMDLINE_LINUX=""`
+
 Sauvegarder le fichier et quitter, updater Grub ensuite.
 `sudo update-grub`
 
