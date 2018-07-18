@@ -94,7 +94,7 @@ Ensuite, durant l'installation, choisir les driver propriétaires nvidia. (Atten
 
 Freeze du clavier et de la souris sur le gestionnaire des sessions
 ==================================================================
-Redémarrer la machine, appuyer la touche 'e' quand la fenêtre de Grub apparait. Ajouter l'option 'nomodeset' devant 'quiet splash'. Appuyer sur F10.
+Redémarrer la machine, appuyer la touche 'e' quand la fenêtre de Grub apparait, avec l'entrée Ubuntu sélectionnée (pas encore démarrée...). Ajouter l'option 'nomodeset' devant 'quiet splash'. Appuyer sur F10.
 Pour ne pas réitérer cette manip à chaque allumage du PC, il faut rajouter cette option dans le fichier `/etc/default/grub` . Pour cela:
 `sudo vim /etc/default/grub` et on rajoute `nomodeset` à la ligne `GRUB_CMDLINE_LINUX_DEFAULT`. On devrait obtenir ceci:
 
