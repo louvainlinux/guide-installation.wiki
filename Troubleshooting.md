@@ -96,21 +96,17 @@ Freeze du clavier et de la souris sur le gestionnaire des sessions
 ==================================================================
 Redémarrer la machine, appuyer la touche 'e' quand la fenêtre de Grub apparait. Ajouter l'option 'nomodeset' devant 'quiet splash'. Appuyer sur F10.
 Pour ne pas réitérer cette manip à chaque allumage du PC, il faut rajouter cette option dans le fichier `/etc/default/grub` . Pour cela:
-`sudo vim /etc/default/grub`
-Et on rajoute `nomodeset` à la ligne `GRUB_CMDLINE_LINUX_DEFAULT`.
-`GRUB_DEFAULT=0`
+`sudo vim /etc/default/grub` et on rajoute `nomodeset` à la ligne `GRUB_CMDLINE_LINUX_DEFAULT`. On devrait obtenir ceci:
 
-`GRUB_HIDDEN_TIMEOUT=0`
-
-`GRUB_HIDDEN_TIMEOUT_QUIET=true`
-
-`GRUB_TIMEOUT=5`
-
-`GRUB_DISTRIBUTOR=`lsb_release -i -s 2> /dev/null || echo Debian``
-
-`GRUB_CMDLINE_LINUX_DEFAULT="quiet splash nomodeset"`
-
-`GRUB_CMDLINE_LINUX=""`
+```
+GRUB_DEFAULT=0
+GRUB_HIDDEN_TIMEOUT=0
+GRUB_HIDDEN_TIMEOUT_QUIET=true
+GRUB_TIMEOUT=5
+GRUB_DISTRIBUTOR=`lsb_release -i -s 2> /dev/null || echo Debian`
+GRUB_CMDLINE_LINUX_DEFAULT="quiet splash nomodeset"
+GRUB_CMDLINE_LINUX=""
+```
 
 Sauvegarder le fichier et quitter, updater Grub ensuite.
 `sudo update-grub`
