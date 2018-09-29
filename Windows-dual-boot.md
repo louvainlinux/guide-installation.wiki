@@ -25,11 +25,11 @@ Intérêt: avec un /home séparé, on peut réinstaller facilement sans perdre d
 Préparer windows
 ===============
 
-1. A faire depuis Windows même : 
+A faire depuis Windows même : 
 
-a. Désactiver le fast boot: pour cela suivez les indications suivantes : `Control panel -> Power Options -> Choose what the power button does -> Change settings that are currently unavailable` (`Panneau de configuration -> Choisir les options d'alimentation -> Choisir ce que le bouton fait -> Changer les options non-disponibles`.
-b. Désactiver hibernation: Aller dans le CMD* (ou Invite de commande) en tant qu'administrateur (pour se faire : un clique droit sur l'icône du cmd puis sélectionnez "lancer en tant qu'administrateur") puis écrivez dedans`powercfg.exe -h off`
-c. Mettre l'horloge en UTC (voir plus bas "Horloge: mauvaise heure dans Windows")
+1. Désactiver le fast boot: pour cela suivez les indications suivantes : `Control panel -> Power Options -> Choose what the power button does -> Change settings that are currently unavailable` (`Panneau de configuration -> Choisir les options d'alimentation -> Choisir ce que le bouton fait -> Changer les options non-disponibles`.
+2. Désactiver hibernation: Aller dans le CMD* (ou Invite de commande) en tant qu'administrateur (pour se faire : un clique droit sur l'icône du cmd puis sélectionnez "lancer en tant qu'administrateur") puis écrivez dedans`powercfg.exe -h off`
+3. Mettre l'horloge en UTC (voir plus bas "Horloge: mauvaise heure dans Windows")
 
 Faire de la place
 =================
