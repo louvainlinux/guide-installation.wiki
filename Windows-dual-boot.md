@@ -29,7 +29,8 @@ A faire depuis Windows même :
 
 1. Désactiver le fast boot: pour cela suivez les indications suivantes : `Control panel -> Power Options -> Choose what the power button does -> Change settings that are currently unavailable` (`Panneau de configuration -> Choisir les options d'alimentation -> Choisir ce que le bouton fait -> Changer les options non-disponibles`.
 2. Désactiver hibernation: Aller dans le CMD* (ou Invite de commande) en tant qu'administrateur (pour se faire : un clique droit sur l'icône du cmd puis sélectionnez "lancer en tant qu'administrateur") puis écrivez dedans`powercfg.exe -h off`
-3. Mettre l'horloge en UTC (voir plus bas "Horloge: mauvaise heure dans Windows")
+3. **Mettre l'horloge en UTC** (voir plus bas "Horloge: mauvaise heure dans Windows"). Afin de gagner du temps dans l'installation, il est plus intéressant de le faire **AVANT** d'avoir installé Ubuntu.
+4. Vérifier si bitlocker (chiffrement du disque dur) est activé. Si oui, le désactiver (chercher bitlocker dans la barre de recherche du menu démarrer). A vérifier tout particulièrement sur les nouveaux PC Dell, qui ont souvent cette option activée par défaut. Si cela n'est pas fait, alors on ne pourra plus booter sous Windows si le secureboot est désactivé.
 
 Faire de la place
 =================
