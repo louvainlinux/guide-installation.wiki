@@ -7,7 +7,12 @@ Prise d'informations
   + False: le secure boot est désactivé
   + Cmdlet not supported on this platform: secure boot n'est pas supporté
 3. Méthode de partitionnement: GPT ou MBR.
-TODO: comment voir ça sous windows ? (a priori: >= windows 8 -> GPT, sinon MBR)
+a priori: >= windows 8 -> GPT, sinon MBR. Néanmoins, il existe encore des ordinateurs qui utilisent MBR, même sous Windows 10. Il est très important de vérifier cela au préalable.
+  + Lancer l'invite de commande
+  + run `diskpart` et ensuite run `list disk`
+  + Le résultat indique si le disque sur lequel on veut installer ubuntu est en GPT par une étoile. Sinon, il est en MBR.
+  + Si le disque est en MBR: **ne surtout pas ajouter de partition EFI** lors de l'installation d'Ubuntu, au risque de rendre le PC impossible à booter par la suite. (Cf. Install party)
+
 
 Choix de l'utilisateur
 ====================
@@ -75,6 +80,12 @@ USB avec le UEFI enabled et si ça marche toujours pas, vérifiez que votre clef
 http://askubuntu.com/questions/562982/ubuntu-14-04-single-boot-with-uefi-mode-enabled/
 563004#563004).
 
+Note: 
+Il existe deux écoles: la première recommande de créer une seconde partition EFI séparée (de 250MB) sur laquelle on va installer grub.
+La deuxième préconise d'installer grub sur la même partition EFI que celle utilisée par Windows.
+En pratique, cela revient au même. L'installateur Ubuntu n'écrase pas la partition EFI de Windows. Il installe simplement l'exécutable de grub à coté de celui du Windows Boot Manager. Inversement, Windows n'écrase pas non plus la partition EFI.
+De plus, il faut se méfier et faire preuve de la plus grande rigueur lorsqu'on ne trouve pas de partition EFI préalablement à l'installation: cela veut dire que le disque est en mode MBR. Dans ce cas de figure, créer une partition efi est dangereux; Windows ne bootera plus par la suite et il faudra faire un boot-repair.
+
 Se connecter (si nécessaire)
 ============
 
@@ -88,7 +99,7 @@ Lancer l'installation
 et la formater de préférence. Si on en a fait une, choisir la partition /home avec le point de montage
 /home et la formater (sauf s’il y a des données dessus (par exemple si c’est une c’est une réinstallation
 de Linux)).  
-Attention Important : Choisir comme type principal "primaire" si l'ordinateur à un EUFI, "Logique" si l'ordinateur à un BIOS.
+Attention Important : Choisir comme type principal "primaire" si l'ordinateur à un UEFI, "Logique" si l'ordinateur à un BIOS.
 3. Pour l’installation du Boot Loader, choisissez : la partition de type “EFI” et surtout pas la racine
 du disque dur /dev/sda.
 4. /!\ Ne pas utiliser la touche CAPS LOCK pour le mdp sur Ubuntu, son comportement semble parfois être bugué (elle ne fait pas la même chose que Shift gauche comme attendu). Utiliser la touche Shift à la place, ça évite de devoir reset le mot de passe ensuite !
