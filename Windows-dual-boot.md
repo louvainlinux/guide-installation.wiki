@@ -81,8 +81,11 @@ http://askubuntu.com/questions/562982/ubuntu-14-04-single-boot-with-uefi-mode-en
 563004#563004).
 
 Note: 
-Il existe deux écoles: la première recommande de créer une seconde partition EFI séparée (de 250MB) sur laquelle on va installer grub.
-La deuxième préconise d'installer grub sur la même partition EFI que celle utilisée par Windows.
+
+Il existe deux écoles: 
++ la première recommande de créer une seconde partition EFI séparée (de 250MB) sur laquelle on va installer grub.
++ La deuxième préconise d'installer grub sur la même partition EFI que celle utilisée par Windows.
+
 En pratique, cela revient au même. L'installateur Ubuntu n'écrase pas la partition EFI de Windows. Il installe simplement l'exécutable de grub à coté de celui du Windows Boot Manager. Inversement, Windows n'écrase pas non plus la partition EFI.
 De plus, il faut se méfier et faire preuve de la plus grande rigueur lorsqu'on ne trouve pas de partition EFI préalablement à l'installation: cela veut dire que le disque est en mode MBR. Dans ce cas de figure, créer une partition efi est dangereux; Windows ne bootera plus par la suite et il faudra faire un boot-repair.
 
