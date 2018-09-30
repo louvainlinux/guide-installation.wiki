@@ -82,7 +82,7 @@ http://askubuntu.com/questions/562982/ubuntu-14-04-single-boot-with-uefi-mode-en
 
 Note: 
 
-Il existe deux écoles: 
+Il existe deux écoles pour la partition EFI: 
 + la première recommande de créer une seconde partition EFI séparée (de 250MB) sur laquelle on va installer grub.
 + La deuxième préconise d'installer grub sur la même partition EFI que celle utilisée par Windows.
 
