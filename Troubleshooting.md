@@ -115,9 +115,9 @@ La live Ubuntu crash/écran noir pendant le chargement
 =======================================================
 
 Vérifier si la personne possède une carte NVIDIA, parfois, certaines cartes ne sont pas compatibles.
-Si c'est le cas, aller dans le grub de la live usb (redémarrer), surlignez l'entrée ubuntu, et appuyer sur 'e'.
+Si c'est le cas, aller dans le grub de la live usb (redémarrer), surlignez l'entrée ubuntu, et appuyer sur 'e'.  
 Dans le fichier de config grub qui s'ouvre, modifier les paramètres de boot. Aller à la ligne ou il y a 'quietsplash', et juste avant les '---', ajouter 'nomodeset'. Parfois, la résolution du bureau sera peu élevée, c'est normal.
-Ensuite, durant l'installation, choisir les driver propriétaires nvidia (_install Third Party software_).
+Ensuite, durant l'installation, choisir les driver propriétaires nvidia (_install Third Party software_).  
 Si vous comptez jouer sur ce pc, laissez les drivers nvidia car leurs performances sont globalement meilleures.
 Dans le cas contraire, repassez aux drivers 'nouveau' (open-source) en post-install, car ils consomment moins de batterie; ils éteignent automatiquement la carte lorsqu'elle n'est pas utilisée.
 
@@ -183,6 +183,6 @@ Paramètres pour eduroam
 - Domain: wifi.uclouvain.be
 - CA Certificate: Select from file -> /usr/share/ca-certificates/mozilla/DigiCert_Assured_ID_Root_CA.crt (si il n'existe pas à ce chemin, téléchargez-le [ici](https://alfresco.uclouvain.be/alfresco/service/ucl/streamDownload/d3977964-de05-4175-aebf-1a23f4c99f90/chain-radius.pem) (nécessite votre identifiant et mot de passe UCL))
 - Inner authentication: MSCHAPv2
-- Username: identifiantUCL@wifi.uclouvain.be
+- Username: identifiantUCL[@]wifi.uclouvain.be
 - Password: votreMotDePasseUCL
 Attention, ne cochez PAS "no CA certificate required" !
