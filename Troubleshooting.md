@@ -46,15 +46,41 @@ sudo efibootmgr -o [BootOrder]
 ```
 ( https://askubuntu.com/questions/485261/change-boot-order-using-efibootmgr )
 
-Drivers Wifi Broadcom 
+Drivers Wifi 
 ===================
 
 Si le wifi ne fonctionne pas, vérifier si c'est une carte Braodcom avec :
 ```
 lspci -nn -d 14e4:
 ```
-Ensuite suivre les instructions sur (la liste des cartes wifis supportées est régulièrement mise à jour) : 
+Si c'est une carte Broadcom, suivre les instructions sur (la liste des cartes wifis supportées est régulièrement mise à jour) : 
 http://askubuntu.com/questions/55868/installing-broadcom-wireless-drivers
+
+Sinon, taper cette commande :
+```
+lspci -knn | grep Net -A3
+```
+Si c'est une carte Realtek, installer les drivers depuis ce github et les compiler en local de la mainère suivante : 
+```
+git clone https://github.com/lwfinger/rtlwifi_new.git
+cd rtlwifi_new
+git checkout extent
+sudo make install
+sudo modprobe -r rtl8723de
+sudo modprobe rtl8723de
+```
+A ce stade, il se peut que les drivers fonctionnent. daans certains cas, l'intensité du signal est cependant anormalement faible; il faut alors changer un paramètre dans la config du driver. Tapez les commandes suivantes :
+```
+sudo modprobe -rv rtl8723be
+sudo modprobe -v rtl8723be ant_sel=2
+sudo ip link set wlp2s0 up
+sudo iw dev wlp2s0 scan
+```
+Si cela ne fonctionne pas mieux, mettez la valeur ant_sel à 1 plutôt que 2. A ce stade, le signal du wifi devrait être revenu à la normale. il faut cependant encore rendre ce paramètre permanent pour que cela fonctionne après les prochains reboot. Tapez la commande suivante en mode ROOT (via sudo -i) :
+```
+echo "options rtl8723be ant_sel=2" > /etc/modprobe.d/50-rtl8723be.conf
+```
+Et voilà !
 
 Windows and UTC Time
 ====================
