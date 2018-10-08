@@ -175,6 +175,11 @@ Le calendrier est en allemand
 Paramètres pour eduroam
 =======================
 
-- Sécurité: WPA et WPA2 d'netreprise
+- Wi-Fi security: WPA et WPA2 d'entreprise
 - Authentication: TLS avec tunnel (TTLS)
-- Authentication interne: MSCHAPv2
+- Domain: wifi.uclouvain.be
+- CA Certificate: Select from file -> /usr/share/ca-certificates/mozilla/DigiCert_Assured_ID_Root_CA.crt (si il n'existe pas à ce chemin, téléchargez-le [ici](https://alfresco.uclouvain.be/alfresco/service/ucl/streamDownload/d3977964-de05-4175-aebf-1a23f4c99f90/chain-radius.pem) (nécessite votre identifiant et mot de passe UCL))
+- Inner authentication: MSCHAPv2
+- Username: identifiantUCL@wifi.uclouvain.be
+- Password: votreMotDePasseUCL
+Attention, ne cochez PAS "no CA certificate required" !
