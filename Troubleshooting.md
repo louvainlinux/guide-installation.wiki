@@ -1,11 +1,11 @@
-YOUR COMPUTER BOOTS DIRECTLY TO WINDOWS
+L'ordinateur démarre directement sur Windows
 ============================
 
 This is a common problem and if you do not get a GRUB menu , re-installing or repairing grub will
 NOT HELP.
 
 Notice the “UEFI Boot Option Priority” or “Boot Option Menu” . Usually Windows is the default
-and Ubuntu (or as in the second picture elementary OS) will be an option.
+and Ubuntu will be an option.
 
 Once you select Ubuntu on the UEFI boot menu you will then get a grub menu. You should be able
 to boot either Ubuntu or Windows from the grub menu.
@@ -19,13 +19,13 @@ terminal, then type the following (Need Administrative Privileges) :
 This will configure the Windows Boot Manager to take into consideration the GRUB Boot Manager.
 This could still happen even after running the Boot Repair from within Ubuntu. So making sure that
 Windows reads the Ubuntu EFI partition, in case you are using an EFI boot system instead of the old
-BIOS will solve it.
+BIOS, will solve it.
 
 Repairing the Boot
 =================
 
-Une fois l’installation finie, si Windows 8 ne boot pas et il n’y a que Ubuntu qui boot, ne vous
-inquiétez pas. Depuis Ubuntu, installez Boot-Repair en ouvrait un terminal et en tapant ce qui suit :
+Une fois l’installation finie, si Windows ne boot pas et il n’y a qu'Ubuntu qui boot, ne vous
+inquiétez pas. Depuis Ubuntu, installez Boot-Repair en ouvrant un terminal et en tapant ce qui suit :
 ```
 sudo add-apt-repository ppa:yannubuntu/boot-repair
 sudo apt-get update
@@ -76,13 +76,14 @@ sudo modprobe -v rtl8723be ant_sel=2
 sudo ip link set wlp2s0 up
 sudo iw dev wlp2s0 scan
 ```
-Si cela ne fonctionne pas mieux, mettez la valeur ant_sel à 1 plutôt que 2. A ce stade, le signal du wifi devrait être revenu à la normale. il faut cependant encore rendre ce paramètre permanent pour que cela fonctionne après les prochains reboot. Tapez la commande suivante en mode ROOT (via sudo -i) :
+Si cela ne fonctionne pas mieux, mettez la valeur ant_sel à 1 plutôt que 2 et voyez si cela fonctionne mieux.
+A ce stade, le signal du wifi devrait être revenu à la normale. il faut cependant encore rendre ce paramètre permanent pour que cela fonctionne après les prochains reboot. Tapez la commande suivante en mode ROOT (via sudo -i) :
 ```
 echo "options rtl8723be ant_sel=2" > /etc/modprobe.d/50-rtl8723be.conf
 ```
 Et voilà !
 
-Windows and UTC Time
+L'heure de Windows et/ou d'Ubuntu sont décalées
 ====================
 
 http://ubuntuhandbook.org/index.php/2016/05/time-differences-ubuntu-1604-windows-10/
@@ -92,31 +93,33 @@ In brief
 reg add "HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\TimeZoneInformation" /v RealTimeIsUniversal /d 1 /t REG_DWORD /f
 ```
 
-Boot directly windows (ACER)
+L'ordinateur boot directement sur Windows (Pas de boot entry dans l'UEFI) (ACER)
 ============================
 
 Ajouter boot entry dans l'UEFI. (avec secure boot reactivé). 
 
 Ubuntu entry non-bootable (Acer)
 =================================
-Pour pouvoir le faire , il faut mettre un mot  de passe au bios puis aller dans les settings du bios et aller signer à la main la bootentry d'ubuntu. 
 
+Pour pouvoir le faire , il faut mettre un mot  de passe au bios puis aller dans les settings du bios et aller signer à la main la boot entry d'ubuntu. 
 
-
-SSD is not visible from Ubuntu Live
+Le SSD n'est pas visible depuis la clé live Ubuntu
 ===================================
 
-Check BIOS settings, disks should be AHCI (not RAID On)
+Dans l'UEFI, vérifier que le mode SATA est AHCI (et pas RAID on)
 
-If switching SATA mode, this might render windows 10 unable to boot. Prior to chaing the mode, follow this guide
+Attention, changer ce paramètre permet d'installer Ubuntu mais peut empêcher Windows de démarrer (blue screen). Suivez ce guide AVANT de changer le mode
 <https://triplescomputers.com/blog/uncategorized/solution-switch-windows-10-from-raidide-to-ahci-operation/>
 
-LA LIVE USB UBUNTU CRASH/ECRAN NOIR PENDANT CHARGEMENT
+La live Ubuntu crash/écran noir pendant le chargement
 =======================================================
+
 Vérifier si la personne possède une carte NVIDIA, parfois, certaines cartes ne sont pas compatibles.
-Si oui, aller dans le grub de la live usb, sélectionner l'entrée ubuntu, et appuyer sur 'e'.
-Dans le fichier de config grub, modifier les paramètres de boot. Aller à la ligne ou il y a 'quietsplash', et juste avant les '---', ajouter 'nomodeset'. Parfois, la résolution du bureau sera peu élevée, c'est normal.
-Ensuite, durant l'installation, choisir les driver propriétaires nvidia. (Attention à quand même essayer d'utiliser les driver 'nouveau' en post-install, car ils consomment moins de batterie; ils éteignent automatiquement la carte lorsqu'elle n'est pas utilisée).
+Si c'est le cas, aller dans le grub de la live usb (redémarrer), surlignez l'entrée ubuntu, et appuyer sur 'e'.
+Dans le fichier de config grub qui s'ouvre, modifier les paramètres de boot. Aller à la ligne ou il y a 'quietsplash', et juste avant les '---', ajouter 'nomodeset'. Parfois, la résolution du bureau sera peu élevée, c'est normal.
+Ensuite, durant l'installation, choisir les driver propriétaires nvidia (_install Third Party software_).
+Si vous comptez jouer sur ce pc, laissez les drivers nvidia car leurs performances sont globalement meilleures.
+Dans le cas contraire, repassez aux drivers 'nouveau' (open-source) en post-install, car ils consomment moins de batterie; ils éteignent automatiquement la carte lorsqu'elle n'est pas utilisée.
 
 Freeze du clavier et de la souris sur le gestionnaire des sessions
 ==================================================================
@@ -141,7 +144,7 @@ Clavier et touchpad bloqués
 ===========================
 Le clavier et le touchpad sont bloqués après une durée complètement aléatoire; on remarque que la machine reçoit en continu un input de la même touche. Désactiver l'extension shell "Workspace indicator". D'autres extensions shell peuvent être en cause, notamment celles touchant au dock. Mettre à jour ou installer les drivers synaptics peut s'avérer utile (et salvateur) `sudo apt-get install xserver-xorg-input-synaptics`
 
-Le trachpad ne marche pas sur les acers
+Le trackpad ne marche pas sur les acers
 =======================================
 - Aller dans le bios et changer le trackpad de "advanced" à "basic"
 - Si le trackpad ne marche toujours pas, appyer sur fn + f7 dans Ubuntu
@@ -153,7 +156,7 @@ Si tout le panneau de config se freeze au premier lancement, killer le panneau d
 - taper ```killall gnome-control-center```
 - relancer le panneau via l'interface graphique
 
-Casser mot de passe ubuntu
+Casser un mot de passe Ubuntu
 ===========================
 
 - Booter en live depuis une clef usb
