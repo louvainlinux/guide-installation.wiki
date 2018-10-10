@@ -186,3 +186,10 @@ Paramètres pour eduroam
 - Username: identifiantUCL[@]wifi.uclouvain.be
 - Password: votreMotDePasseUCL
 Attention, ne cochez PAS "no CA certificate required" !
+
+Firefox est incapable de jouer des vidéos Netflix ou Facebook ou de la musique sur Spotify
+==========================================================================================
+
+- Ouvrir about:preferences et cocher "Play DRM-controlled content"
+- Ouvrir about:addons et vérifier que les plugins "OpenH264 Video Codec provided by Cisco Systems, Inc." et "Widevine Content Decryption Module provided by Google Inc." sont présents
+- Si Spotify, Netflix ou Facebook ne veulent toujours pas lancer de musique/vidéos, ouvrir about:support et clicker sur Refresh Firefox (sur la droite). Une fois fait, recocher "Play DRM-controlled content" dans les préférences et essayer de lancer Netflix. Note: cette opération éliminera les préférences de Firefox qui nécessiterons d'être refaites.
