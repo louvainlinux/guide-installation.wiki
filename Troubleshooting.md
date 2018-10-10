@@ -34,7 +34,7 @@ boot-repair
 ```
 Boot Repair mentionnera que vous avec des erreur GRUB, que vous avez un systèmes EFI et que
 Ubuntu gère. Comme Ubuntu gère (Ça ne marche pas si Ubuntu ne gère pas !), cliquez sur “Apply” pour
-que boot repair répare tout. Maintenant, rebootez et vous devriez voir Windows 8 et Ubuntu côte à côte.
+que boot repair répare tout. Maintenant, rebootez et vous devriez voir Windows et Ubuntu côte à côte.
 En cas de rare problème de boot, partitionnement ou utilisation de vieux disques durs sur de nouvelles
 cartes mères, la solution serait d’utiliser FixParts (http://www.rodsbooks.com/fixparts/) qui résoud
 les problèmes de partitions mal alignés ou autre problèmes de partitionnement.
@@ -66,10 +66,10 @@ git clone https://github.com/lwfinger/rtlwifi_new.git
 cd rtlwifi_new
 git checkout extent
 sudo make install
-sudo modprobe -r rtl8723de
-sudo modprobe rtl8723de
+sudo modprobe -r rtl8723be
+sudo modprobe rtl8723be
 ```
-A ce stade, il se peut que les drivers fonctionnent. daans certains cas, l'intensité du signal est cependant anormalement faible; il faut alors changer un paramètre dans la config du driver. Tapez les commandes suivantes :
+A ce stade, il se peut que les drivers fonctionnent. Dans certains cas, l'intensité du signal est cependant anormalement faible; il faut alors changer un paramètre dans la config du driver. Tapez les commandes suivantes :
 ```
 sudo modprobe -rv rtl8723be
 sudo modprobe -v rtl8723be ant_sel=2
@@ -77,7 +77,7 @@ sudo ip link set wlp2s0 up
 sudo iw dev wlp2s0 scan
 ```
 Si cela ne fonctionne pas mieux, mettez la valeur ant_sel à 1 plutôt que 2 et voyez si cela fonctionne mieux.
-A ce stade, le signal du wifi devrait être revenu à la normale. il faut cependant encore rendre ce paramètre permanent pour que cela fonctionne après les prochains reboot. Tapez la commande suivante en mode ROOT (via sudo -i) :
+A ce stade, le signal du wifi devrait être revenu à la normale. il faut cependant encore rendre ce paramètre permanent pour que cela fonctionne après les prochains reboot. Tapez la commande suivante en mode ROOT (via `sudo -i`) :
 ```
 echo "options rtl8723be ant_sel=2" > /etc/modprobe.d/50-rtl8723be.conf
 ```
@@ -93,7 +93,7 @@ In brief
 reg add "HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\TimeZoneInformation" /v RealTimeIsUniversal /d 1 /t REG_DWORD /f
 ```
 
-L'ordinateur boot directement sur Windows (Pas de boot entry dans l'UEFI) (ACER)
+L'ordinateur boot directement sur Windows (Pas de boot entry dans l'UEFI) (Acer)
 ============================
 
 Ajouter boot entry dans l'UEFI. (avec secure boot reactivé). 
@@ -101,12 +101,12 @@ Ajouter boot entry dans l'UEFI. (avec secure boot reactivé).
 Ubuntu entry non-bootable (Acer)
 =================================
 
-Pour pouvoir le faire , il faut mettre un mot  de passe au bios puis aller dans les settings du bios et aller signer à la main la boot entry d'ubuntu. 
+Pour pouvoir le faire , il faut mettre un mot  de passe au bios puis aller dans les settings du bios et aller signer à la main la boot entry d'Ubuntu. 
 
 Le SSD n'est pas visible depuis la clé live Ubuntu
 ===================================
 
-Dans l'UEFI, vérifier que le mode SATA est AHCI (et pas RAID on)
+Dans l'UEFI, vérifier que le mode SATA (l'option devrait être dans la section _drives_ du bios) est AHCI (et pas RAID on)
 
 Attention, changer ce paramètre permet d'installer Ubuntu mais peut empêcher Windows de démarrer (blue screen). Suivez ce guide AVANT de changer le mode
 <https://triplescomputers.com/blog/uncategorized/solution-switch-windows-10-from-raidide-to-ahci-operation/>
@@ -115,15 +115,15 @@ La live Ubuntu crash/écran noir pendant le chargement
 =======================================================
 
 Vérifier si la personne possède une carte NVIDIA, parfois, certaines cartes ne sont pas compatibles.
-Si c'est le cas, aller dans le grub de la live usb (redémarrer), surlignez l'entrée ubuntu, et appuyer sur 'e'.  
-Dans le fichier de config grub qui s'ouvre, modifier les paramètres de boot. Aller à la ligne ou il y a 'quietsplash', et juste avant les '---', ajouter 'nomodeset'. Parfois, la résolution du bureau sera peu élevée, c'est normal.
-Ensuite, durant l'installation, choisir les driver propriétaires nvidia (_install Third Party software_).  
-Si vous comptez jouer sur ce pc, laissez les drivers nvidia car leurs performances sont globalement meilleures.
+Si c'est le cas, aller dans le grub de la live usb (redémarrer), sélectionner (surligner) l'entrée ubuntu, et appuyer sur 'e'.  
+Dans le fichier de config grub qui s'ouvre, modifier les paramètres de boot. Aller à la ligne où il y a 'quietsplash', et juste avant les '---', ajouter 'nomodeset'. Parfois, la résolution du bureau sera peu élevée, c'est normal.
+Ensuite, durant l'installation, choisir les driver propriétaires Nvidia (_install Third Party software_).  
+Si vous comptez jouer sur ce pc, laissez les drivers Nvidia car leurs performances sont globalement meilleures.
 Dans le cas contraire, repassez aux drivers 'nouveau' (open-source) en post-install, car ils consomment moins de batterie; ils éteignent automatiquement la carte lorsqu'elle n'est pas utilisée.
 
-Freeze du clavier et de la souris sur le gestionnaire des sessions
+Freeze du clavier et de la souris sur le gestionnaire de sessions
 ==================================================================
-Redémarrer la machine, appuyer la touche 'e' quand la fenêtre de Grub apparait, avec l'entrée Ubuntu sélectionnée (pas encore démarrée...). Ajouter l'option 'nomodeset' devant 'quiet splash'. Appuyer sur F10.
+Redémarrer la machine, appuyer la touche 'e' quand la fenêtre de Grub apparaît, avec l'entrée Ubuntu sélectionnée (pas encore démarrée...). Ajouter l'option 'nomodeset' devant 'quiet splash'. Appuyer sur F10.
 Pour ne pas réitérer cette manip à chaque allumage du PC, il faut rajouter cette option dans le fichier `/etc/default/grub` . Pour cela:
 `sudo vim /etc/default/grub` et on rajoute `nomodeset` à la ligne `GRUB_CMDLINE_LINUX_DEFAULT`. On devrait obtenir ceci:
 
@@ -144,14 +144,14 @@ Clavier et touchpad bloqués
 ===========================
 Le clavier et le touchpad sont bloqués après une durée complètement aléatoire; on remarque que la machine reçoit en continu un input de la même touche. Désactiver l'extension shell "Workspace indicator". D'autres extensions shell peuvent être en cause, notamment celles touchant au dock. Mettre à jour ou installer les drivers synaptics peut s'avérer utile (et salvateur) `sudo apt-get install xserver-xorg-input-synaptics`
 
-Le trackpad ne marche pas sur les acers
+Le trackpad ne marche pas sur les Acer
 =======================================
 - Aller dans le bios et changer le trackpad de "advanced" à "basic"
 - Si le trackpad ne marche toujours pas, appyer sur fn + f7 dans Ubuntu
 
 La paneau wifi se freeze au premier lancement
 ===============================================
-Si tout le panneau de config se freeze au premier lancement, killer le panneau de confgi et le relancer, en général ca na se produit qu'une fois
+Si tout le panneau de config se freeze au premier lancement, killer le panneau de config et le relancer, en général ca ne se produit qu'une fois
 - ouvrir un terminall
 - taper ```killall gnome-control-center```
 - relancer le panneau via l'interface graphique
@@ -160,7 +160,7 @@ Casser un mot de passe Ubuntu
 ===========================
 
 - Booter en live depuis une clef usb
-- Monter la partition sur lequel est installé le ubuntu cible dans  un dossier (pour voir les diskes, lsblk)
+- Monter la partition sur lequel est installé le ubuntu cible dans  un dossier (pour voir les disques, utiliser ```lsblk```)
 - faire ```sudo mount <la partition> <le dossier cible>```
 - faire ```sudo chroot <le dossier>```
 - faire ```passwd <utilisateur qui a oublié son mot de passe>```
