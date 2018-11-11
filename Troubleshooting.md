@@ -199,3 +199,18 @@ Impossible (ou très difficile) de lire ce qu'on tape dans certains champs de Fi
 ===================================================================================================================
 
 - Ouvrir about:config et rajouter un string avec "widget.content.gtk-theme-override" comme nom (sans les guillemets) et le nom d'un theme light en valeur, typiquement: "Adwaita:light" (toujours sans les guillemets).
+
+
+La carte Nvidia ne fonctionne pas malgré l'installation des drivers / Grub ne load pas les drivers Nvidia
+=========================================================================================================
+
+_Symptômes observés:_
+ * Les drivers Nvidia sont installés mais que la carte Nvidia n'apparait pas avec `lspci | grep VGA\ compatible\ controller` ni avec `lspci | grep 3D\ controller`.
+ * `nvidia-smi` dis qu'il ne peut pas communiquer avec la carte
+ * Le PC n'a pas de graphique sans `nomodeset` spécifié après `quiet splash` dans la config GRUB (ou alors uniquement en boot Legacy).
+
+_Solutions possibles:_
+ * S'assurer de la compatibilité des drivers avec le kernel Linux: Si le kernel est plus récent, le driver ne le supportera pas.
+ * S'assurer que les linux-headers sont à jours.
+ * Spécifier à la main le driver pour GRUB: dans la config de l'entrée (appuyer sur `e` au lieu de `Enter` dans GRUB), juste après `quiet splash`, insérer `nomodeset grub_gfxmode=vesa`.
+ * Utiliser internet (point dedépart: https://devtalk.nvidia.com/default/topic/1033110/linux/unable-to-start-xorg-gdm-on-ubuntu-18-04-with-nvidia-drivers-on-1060-gtx/?fbclid=IwAR0NhSyfgU8Xsctf_7m2PtMg2fMWcCzTPdDQTmNNjXVOBAeCrd2fg5cbr2g)
