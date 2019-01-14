@@ -88,7 +88,7 @@ L'heure de Windows et/ou d'Ubuntu sont décalées
 
 http://ubuntuhandbook.org/index.php/2016/05/time-differences-ubuntu-1604-windows-10/
 
-In brief
+Tapez cette commande (dans Windows) :
 ```
 reg add "HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\TimeZoneInformation" /v RealTimeIsUniversal /d 1 /t REG_DWORD /f
 ```
@@ -96,17 +96,17 @@ reg add "HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\TimeZoneInformation
 L'ordinateur boot directement sur Windows (Pas de boot entry dans l'UEFI) (Acer)
 ============================
 
-Ajouter boot entry dans l'UEFI. (avec secure boot reactivé). 
+Ajouter manuellement la boot entry dans l'UEFI. (avec secure boot reactivé). 
 
 Ubuntu entry non-bootable (Acer)
 =================================
 
-Pour pouvoir le faire , il faut mettre un mot  de passe au bios puis aller dans les settings du bios et aller signer à la main la boot entry d'Ubuntu. 
+Pour pouvoir le faire , il faut mettre un mot  de passe au bios puis aller dans les settings du bios et aller signer à la main la boot entry d'Ubuntu. N'oubliez pas d'enlever ensuite le mot de passe du bios !
 
 Le SSD n'est pas visible depuis la clé live Ubuntu
 ===================================
 
-Dans l'UEFI, vérifier que le mode SATA (l'option devrait être dans la section _drives_ du bios) est AHCI (et pas RAID on)
+Dans l'UEFI, vérifier que le mode SATA (l'option devrait être dans la section _drives_ du bios) est mis sur AHCI (et pas RAID on)
 
 Attention, changer ce paramètre permet d'installer Ubuntu mais peut empêcher Windows de démarrer (blue screen). Suivez ce guide AVANT de changer le mode
 <https://triplescomputers.com/blog/uncategorized/solution-switch-windows-10-from-raidide-to-ahci-operation/>
@@ -147,12 +147,12 @@ Le clavier et le touchpad sont bloqués après une durée complètement aléatoi
 Le trackpad ne marche pas sur les Acer
 =======================================
 - Aller dans le bios et changer le trackpad de "advanced" à "basic"
-- Si le trackpad ne marche toujours pas, appyer sur fn + f7 dans Ubuntu
+- Si le trackpad ne marche toujours pas, appuyer sur fn + f7 dans Ubuntu
 
-La paneau wifi se freeze au premier lancement
+La panneau wifi se freeze au premier lancement
 ===============================================
-Si tout le panneau de config se freeze au premier lancement, killer le panneau de config et le relancer, en général ca ne se produit qu'une fois
-- ouvrir un terminall
+Si tout le panneau de config se freeze au premier lancement, killer le panneau de config et le relancer, en général cela ne se produit qu'une fois
+- ouvrir un terminal
 - taper ```killall gnome-control-center```
 - relancer le panneau via l'interface graphique
 
@@ -160,7 +160,7 @@ Casser un mot de passe Ubuntu
 ===========================
 
 - Booter en live depuis une clef usb
-- Monter la partition sur lequel est installé le ubuntu cible dans  un dossier (pour voir les disques, utiliser ```lsblk```)
+- Monter la partition sur lequel est installé le ubuntu cible dans un dossier (pour voir les disques, utiliser ```lsblk```)
 - faire ```sudo mount <la partition> <le dossier cible>```
 - faire ```sudo chroot <le dossier>```
 - faire ```passwd <utilisateur qui a oublié son mot de passe>```
@@ -171,7 +171,7 @@ Casser un mot de passe Windows 8/10
 ===========================
 
 - Nécessite une clé live d'installation de Windows et un accès au bios pour pouvoir booter dessus.
-- Ne fonctionne que si vous utilisez un compte Windows _local_ (c'est le cas la plupart du temps. Si vous vous connectez à Windows avec un compte Microsoft, reset son mot de passe est beaucoup plus simple.
+- Ne fonctionne que si vous utilisez un compte Windows _local_ (c'est le cas la plupart du temps. Si vous vous connectez à Windows avec un compte Microsoft, reset son mot de passe est beaucoup plus simple, et s'effectue depuis le site de Microsoft).
 1. Booter sur la clé d'installation. Le programme d'install de Windows s'ouvre, cliquez sur "Next" à la première page. Ensuite, cliquez sur "Repair your computer" en bas à gauche. Vous arrivez sur le menu "Options de démarrage avancées". Allez dans "Troubleshoot", "Advanced Options", puis "Command Prompt".
 2. Une fois dans la console, tapez ``copy c:\windows\system32\utilman.exe c:\```. Un message de confirmation devrait apparaître. _(Si vous avez une erreur "Path not found", essayez avec d:)_
 3. Exécutez ensuite ```copy c:\windows\system32\cmd.exe c:\windows\system32\utilman.exe```. Répondez **Yes** ou **Oui** à la question.
