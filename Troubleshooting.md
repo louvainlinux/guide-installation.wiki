@@ -92,6 +92,7 @@ Tapez cette commande (dans Windows) :
 ```
 reg add "HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\TimeZoneInformation" /v RealTimeIsUniversal /d 1 /t REG_DWORD /f
 ```
+Si cela ne marche pas, remplacer `REG_DWORD` par `REG_QWORD` (ce serait peut-être le cas sur les Windows 10, 64 bits).
 
 L'ordinateur boot directement sur Windows (Pas de boot entry dans l'UEFI) (Acer)
 ============================
