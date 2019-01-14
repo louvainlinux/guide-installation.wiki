@@ -102,22 +102,13 @@ grub s’affiche, Linux et Windows devraient être affichés. Choisir Linux et c
 Checker que Linux est bien en EFI avec
 `$ [ -d /sys/firmware/efi ] && echo ‘‘EFI mode’’ || echo ‘‘Legacy mode’’`
 2. Checker : son, luminosité, ...
-3. Démarrez “Additionnal drivers” pour installer des drivers supplémentaires (e.g. wifi, carte graphique).
+3. Démarrez “Additionnal drivers” pour installer des drivers supplémentaires (e.g. wifi, carte graphique). En cas de soucis avec les drivers graphiques, voir la section Troubleshooting.
 
 I) Vérifier que Windows marche toujours
 ==============================
 
 1. Redémarrer sous Windows
 2. A ce moment, corriger l'heure de Windows si cela n'a pas été fait avant.
-
-Drivers graphiques (section à retirer ?)
-------------------
-
-To know which are your graphics cards, do
-`$ lspci | grep -e "VGA\|3D\|Display"`
-or
-`$ xrandr --listproviders # may not show cards that are off or for which the driver is not loaded`
-
 
 Sources
 =======
