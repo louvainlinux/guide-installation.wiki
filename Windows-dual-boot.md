@@ -103,6 +103,13 @@ Checker que Linux est bien en EFI avec
 `$ [ -d /sys/firmware/efi ] && echo ‘‘EFI mode’’ || echo ‘‘Legacy mode’’`
 2. Checker : son, luminosité, ...
 3. Démarrez “Additionnal drivers” pour installer des drivers supplémentaires (e.g. wifi, carte graphique). En cas de soucis avec les drivers graphiques, voir la section Troubleshooting.
+4. Il peut être intéressant d'installer Grub Customizer pour mettre Windows en boot par défaut dans Grub (c'est ce que les gens veulent généralement). 
+```
+sudo add-apt-repository ppa:danielrichter2007/grub-customizer
+sudo apt update
+sudo apt install grub-customizer
+```
+L'interface de Grub Customizer est très intuitive et permet de customiser l'écran d'accueil Grub de manière intensive.
 
 I) Vérifier que Windows marche toujours
 ==============================
@@ -116,3 +123,4 @@ Sources
 + http://askubuntu.com/questions/221835/installing-ubuntu-on-a-pre-installed-windows-with-uefi
 + https://help.ubuntu.com/community/UEFI
 + http://askubuntu.com/questions/562982/ubuntu-14-04-single-boot-with-uefi-mode-enabled/563004#563004
++ https://launchpad.net/~danielrichter2007/+archive/ubuntu/grub-customizer
