@@ -231,13 +231,15 @@ _Solutions possibles:_
 
 Microsoft Surface
 =================
-J'ai une Surface Book/Pro/Go/Laptop etc et rien ne va; le processeur est fou, l'écran tactile marche pas ou n'importe quoi d'autre de bizarre? -> vérifier la compatibilité avec le kernel de Jakeday ( https://github.com/jakeday/linux-surface ) et l'installer.
+J'ai une Surface Book/Pro/Go/Laptop etc et rien ne va; le processeur est fou, l'écran tactile marche pas, la souris fait deux pixels de haut dans le shell ou n'importe quoi d'autre de bizarre? -> vérifier la compatibilité avec le kernel de Jakeday ( https://github.com/jakeday/linux-surface ) et l'installer.
+
 ```
 # Let's update first everything and install prerequisites
-sudo apt update && sudo apt upgrade && \
+sudo apt update && sudo apt upgrade
 sudo apt install git curl wget sed
 # Clone repo
 git clone https://github.com/jakeday/linux-surface.git ~/linux-surface
 # Run script - and choose yes for everything. This will install latest kernel
 cd ~/linux-surface && sudo sh setup.sh
 ```
+Nb: les drivers Nvidia propriétaires de fonctionnent apparemment actuellement que sur les Surface Book 2.
