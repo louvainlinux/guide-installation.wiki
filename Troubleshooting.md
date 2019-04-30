@@ -228,3 +228,16 @@ _Solutions possibles:_
  * S'assurer que les linux-headers sont à jours.
  * Spécifier à la main le driver pour GRUB: dans la config de l'entrée (appuyer sur `e` au lieu de `Enter` dans GRUB), juste après `quiet splash`, insérer `nomodeset grub_gfxmode=vesa`.
  * Utiliser internet (point dedépart: https://devtalk.nvidia.com/default/topic/1033110/linux/unable-to-start-xorg-gdm-on-ubuntu-18-04-with-nvidia-drivers-on-1060-gtx/?fbclid=IwAR0NhSyfgU8Xsctf_7m2PtMg2fMWcCzTPdDQTmNNjXVOBAeCrd2fg5cbr2g)
+
+Microsoft Surface
+=================
+J'ai une Surface Book/Pro/Go/Laptop etc et rien ne va; le processeur est fou, l'écran tactile marche pas ou n'importe quoi d'autre de bizarre? -> vérifier la compatibilité avec le kernel de Jakeday ( https://github.com/jakeday/linux-surface ) et l'installer.
+´´´
+# Let's update first everything and install prerequisites
+sudo apt update && sudo apt upgrade && \
+sudo apt install git curl wget sed
+# Clone repo
+git clone https://github.com/jakeday/linux-surface.git ~/linux-surface
+# Run script - and choose yes for everything. This will install latest kernel
+cd ~/linux-surface && sudo sh setup.sh
+´´´
