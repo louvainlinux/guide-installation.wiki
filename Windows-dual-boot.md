@@ -43,6 +43,7 @@ A faire depuis Windows même :
 2. Désactiver hibernation: Aller dans le cmd (ou Invite de commande) en tant qu'administrateur (pour se faire : un clic droit sur l'icône du cmd puis sélectionnez "lancer en tant qu'administrateur") puis tapez `powercfg.exe -h off`
 3. **Mettre l'horloge en UTC** (voir sur la page Troubleshooting : "Horloge: mauvaise heure dans Windows"). Afin de gagner du temps dans l'installation, il est plus intéressant de le faire **AVANT** d'avoir installé Ubuntu, bien que ce ne soit pas strictement nécessaire. Pensez aussi à désactiver la mise à jour automatique de l'heure à partir du réseau dans les options de Windows.
 4. Vérifier si bitlocker (chiffrement du disque dur) est activé. Si oui, le désactiver (chercher bitlocker dans la barre de recherche du menu démarrer). A vérifier tout particulièrement sur les nouveaux PC Dell, qui ont souvent cette option activée par défaut. Si cela n'est pas fait, alors on ne pourra plus booter sous Windows si le secureboot est désactivé.
+5. Faire botter windows en mode sans échec lors du prochain démarrage si le disque dur est en mode RAID, ou si vous avez un doute (ça ne coute pas grand chose de le faire). La manière la plus simple depuis le bureau est d'ouvrir `msconfig` et, dans l'onglet "démarrage", sélectionner "Démarrage sécurisé". Si, après le switch de l'interface SATA du mode RAID vers AHCI, Windows ne démarre pas en mode sans échec, il refusera de boot (Blue Screen: `Inaccessible Boot Device`).
 
 E) Booter sur la clé
 =================
@@ -51,6 +52,7 @@ E) Booter sur la clé
 UEFI Firmware Settings.
 2. Désactiver Secure Boot si possible (pas indispensable, mais ça simplifie le chargement de drivers non-libres et évite parfois des problèmes)
 3. Disable Fast Boot : Vérifier si le Fast Boot est bien désactivé, il arrive que même si on le désactive à partir de Windows, il reste quand même activé dans l'UEFI.
+3. Passer l'interface SATA en AHCI si elle est en mode RAID (si l'option est présente).
 4. Mettre la clé USB en priorité dans l’ordre de Boot. Si l’USB n’est pas proposé, essayer de redémarrer après
 avoir désactivé le Secure Boot. (la clé doit avoir été insérée avant le redémarrage pour pouvoir apparaître dans l'UEFI)
 5. Il se peut qu’il faille créer la Boot Entry soi-même (e.g. ASUS), pour cela, il faut le faire pointer vers
