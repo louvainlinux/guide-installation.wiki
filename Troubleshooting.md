@@ -25,7 +25,11 @@ Repairing the Boot
 =================
 
 Une fois l’installation finie, si Windows ne boot pas et il n’y a qu'Ubuntu qui boot, ne vous
-inquiétez pas. Depuis Ubuntu, installez Boot-Repair en ouvrant un terminal et en tapant ce qui suit :
+inquiétez pas. Il y a deux causes possibles:
+
+Si vous avez modifié le mode de l'interface SATA de RAID vers AHCI sans faire démarrer Windows en mode sans échec, un blue screen apaarait avec l'erreur `Inaccessible Boot Device`. Un simple redémarrage en mode sans échec devrait suffire, mais il peut être nécessaire de repasser en mode RAID, démarrer windows, puis le redémarrer en mode sans échec après avoir changé le mode de l'interface SATA en AHCI. Lors du prochain redémarrage de Windows il devrait booter normalement.
+
+Sinon, depuis Ubuntu, installez Boot-Repair en ouvrant un terminal et en tapant ce qui suit :
 ```
 sudo add-apt-repository ppa:yannubuntu/boot-repair
 sudo apt-get update
