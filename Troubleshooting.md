@@ -98,6 +98,16 @@ reg add "HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\TimeZoneInformation
 ```
 Si cela ne marche pas, remplacer `REG_DWORD` par `REG_QWORD` (ce serait peut-être le cas sur les Windows 10, 64 bits).
 
+Sous Windows:
+
+1. Désactiver la mise à jour automatique de l'heure.
+ * Windows 7: Clic droit sur l'horloge > Ajuster la date et l'heure > Temps Internet > Changer les paramètres: Décocher "Synchronizer avec un serveur de Temps Internet"
+ * Windows 10: Paramètres > Date & Heure: Désactiver "Régler l'heure automatiquement".
+2. Ouvrir l'éditeur de registre (regedit)
+3. Se rendre à `HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\TimeZoneInformation`
+4. Faire un clic droit sur `TimeZoneInformation` et séléctionner Nouveau > DWORD (32-bit) Value
+5. Nommer la valeur 
+
 L'ordinateur boot directement sur Windows (Pas de boot entry dans l'UEFI) (Acer)
 ============================
 
