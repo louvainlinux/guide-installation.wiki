@@ -89,24 +89,16 @@ Et voilà !
 
 L'heure de Windows et/ou d'Ubuntu sont décalées
 ====================
-
-http://ubuntuhandbook.org/index.php/2016/05/time-differences-ubuntu-1604-windows-10/
-
-Tapez cette commande (dans Windows) :
-```
-reg add "HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\TimeZoneInformation" /v RealTimeIsUniversal /d 1 /t REG_DWORD /f
-```
-Si cela ne marche pas, remplacer `REG_DWORD` par `REG_QWORD` (ce serait peut-être le cas sur les Windows 10, 64 bits).
-
 Sous Windows:
 
 1. Désactiver la mise à jour automatique de l'heure.
- * Windows 7: Clic droit sur l'horloge > Ajuster la date et l'heure > Temps Internet > Changer les paramètres: Décocher "Synchronizer avec un serveur de Temps Internet"
- * Windows 10: Paramètres > Date & Heure: Désactiver "Régler l'heure automatiquement".
+    * Windows 7: Clic droit sur l'horloge > Ajuster la date et l'heure > Temps Internet > Changer les paramètres: Décocher "Synchronizer avec un serveur de Temps Internet"
+    * Windows 10: Paramètres > Date & Heure: Désactiver "Régler l'heure automatiquement".
 2. Ouvrir l'éditeur de registre (regedit)
 3. Se rendre à `HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\TimeZoneInformation`
-4. Faire un clic droit sur `TimeZoneInformation` et séléctionner Nouveau > DWORD (32-bit) Value
-5. Nommer la valeur 
+4. Faire un clic droit sur `TimeZoneInformation` et séléctionner Nouveau > Valeur DWORD 32 bits
+5. Nommer la valeur `RealTimeIsUniversal`
+6. Double cliquer la valeur ainsi créée, mettre sa valeur à 1 et cliquer "OK"
 
 L'ordinateur boot directement sur Windows (Pas de boot entry dans l'UEFI) (Acer)
 ============================
