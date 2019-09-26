@@ -25,7 +25,7 @@ C) Faire de la place
 1. S'assurer d'avoir de la place sur le disque dur
 2. Réduire la partition via "Gestionnaire de Disques" (diskmgmt / compmgmt.msc)
 3. Si ça ne fonctionne pas alors qu'il y a de la place sur le disque dur, essayer une défragmentation/optimisation (peut être *très* long)
-4. Dans le cas où le Gestionnaire de disque de Windows bug (affiche moins de mémoire disponible qu'il devrait y en avoir), continuer l'installation comme si de rien n'était, puis démarrer sur Ubuntu et faire la partition à partir de GParted (se trouve dans la page de recherche d'Ubuntu très facilement).
+4. Dans le cas où le Gestionnaire de disque de Windows bug (affiche moins de mémoire disponible qu'il devrait y en avoir), continuer l'installation comme si de rien n'était, puis démarrer sur Ubuntu et faire la partition à partir de GParted (se trouve dans la page de recherche d'Ubuntu très facilement). **Attention**, c'est une lotterie : parfois ceci va faire du mal à l'installation de Windows (mais en même temps il n'y a pas d'autre solution, donc elle va devoir souffrir pour rester belle).
 5. Taille à réduire :
 a) pour `/`: minimum 16 GB, mais très short 30GB est bien (l'intérêt de cette partition est d'y installer l'OS).
 b) SWAP: souvent 4GB si assez d'espace disque (Permet d'étendre la RAM de l'ordinateur lorsque celui-ci en a besoin)
@@ -43,7 +43,7 @@ A faire depuis Windows même :
 2. Désactiver hibernation: Aller dans le cmd (ou Invite de commande) en tant qu'administrateur (pour se faire : un clic droit sur l'icône du cmd puis sélectionnez "lancer en tant qu'administrateur") puis tapez `powercfg.exe -h off`
 3. **Mettre l'horloge en UTC** (voir sur la page Troubleshooting : "Horloge: mauvaise heure dans Windows"). Afin de gagner du temps dans l'installation, il est plus intéressant de le faire **AVANT** d'avoir installé Ubuntu, bien que ce ne soit pas strictement nécessaire. Pensez aussi à désactiver la mise à jour automatique de l'heure à partir du réseau dans les options de Windows.
 4. Vérifier si bitlocker (chiffrement du disque dur) est activé. Si oui, le désactiver (chercher bitlocker dans la barre de recherche du menu démarrer). A vérifier tout particulièrement sur les nouveaux PC Dell, qui ont souvent cette option activée par défaut. Si cela n'est pas fait, alors on ne pourra plus booter sous Windows si le secureboot est désactivé.
-5. Faire botter windows en mode sans échec lors du prochain démarrage si le disque dur est en mode RAID, ou si vous avez un doute (ça ne coute pas grand chose de le faire). La manière la plus simple depuis le bureau est d'ouvrir `msconfig` et, dans l'onglet "démarrage", sélectionner "Démarrage sécurisé". Si, après le switch de l'interface SATA du mode RAID vers AHCI, Windows ne démarre pas en mode sans échec, il refusera de boot (Blue Screen: `Inaccessible Boot Device`).
+5. Si le disque dur est en mode RAID (et pas AHCI), suivre les insctructions à cette addresse afin de le passer en AHCI. Si ce n'est pas fait, le disque ne sera pas visible depuis la clé USB. (https://triplescomputers.com/blog/uncategorized/solution-switch-windows-10-from-raidide-to-ahci-operation/)
 
 E) Booter sur la clé
 =================
