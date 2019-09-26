@@ -115,7 +115,7 @@ Le SSD n'est pas visible depuis la clé live Ubuntu
 
 Dans l'UEFI, vérifier que le mode SATA (l'option devrait être dans la section _drives_ du bios) est mis sur AHCI (et pas RAID on)
 
-Attention, changer ce paramètre permet d'installer Ubuntu mais peut empêcher Windows de démarrer (blue screen). Suivez ce guide AVANT de changer le mode
+Attention, changer ce paramètre permet d'installer Ubuntu mais peut empêcher Windows de démarrer (**blue screen**). Suivez ce guide **AVANT** de changer le mode
 <https://triplescomputers.com/blog/uncategorized/solution-switch-windows-10-from-raidide-to-ahci-operation/>
 
 La live Ubuntu crash/écran noir pendant le chargement
