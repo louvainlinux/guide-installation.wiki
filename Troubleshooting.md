@@ -95,7 +95,7 @@ Sous Windows:
     * Windows 7: Clic droit sur l'horloge > Ajuster la date et l'heure > Temps Internet > Changer les paramètres: Décocher "Synchronizer avec un serveur de Temps Internet"
     * Windows 10: Paramètres > Date & Heure: Désactiver "Régler l'heure automatiquement".
 2. Ouvrir l'éditeur de registre (regedit)
-3. Se rendre à `HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\TimeZoneInformation`
+3. Se rendre à `HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\TimeZoneInformation`
 4. Faire un clic droit sur `TimeZoneInformation` et séléctionner Nouveau > Valeur QWORD 64 bits
 5. Nommer la valeur `RealTimeIsUniversal`
 6. Double cliquer la valeur ainsi créée, mettre sa valeur à 1 et cliquer "OK"
