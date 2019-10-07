@@ -18,6 +18,8 @@ mille fois dessus comme Mr Bean.
 
 - Libérer autant d'espace disque que néccessaire avec le gestionnaire de disque Apple et le mettre en "Espace libre" ou "Free Space”. Pour ce faire, cliquer sur le disque (en général, le plus haut et contient "APPLE" dans le nom.) puis sur "partitionner". Formater en FAT32 (MS-DOS Fat) afin de reconnaître facilement par après. Il faut potentiellement laisser plus d'espace libre qu'avec Windows, vu que Linux ne peut accéder qu'en lecture seule à la partition Mac OS. 
 
+- Si l'utilitaire de disque ne vous laisse pas partitionner le disque (car disque en APFS), suivre la procédure sur https://www.macobserver.com/tips/deep-dive/resize-your-apfs-container/
+
 - Si une erreur 49153 apparait pendant le partitionnement, cela est du à Time Machine. Pour cela il faut désactiver les backups automatiques dans Time Machine et supprimer les snapshots avec la commande `tmutil thinlocalsnapshots / 9999999999999999`. Recommencer le partitionnement après avoir exécuté la commande. (Source: https://stackoverflow.com/questions/46424915/apfs-container-resize-error-code-is-49153)
 
 - Telecharger l'EFI pour pouvoir choisir l'OS au démarrage sans l'installer (pour connaître la version de Mac OS: icône de pomme en haut à gauche de l'écran -> À propos de ce Mac) :
