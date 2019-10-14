@@ -87,6 +87,25 @@ echo "options rtl8723be ant_sel=2" > /etc/modprobe.d/50-rtl8723be.conf
 ```
 Et voilà !
 
+Problème wifi PC récent
+======================
+Si la carte wifi est trop récente, les drivers iwlwifi ne fonctionnent pas sur ubuntu 18.04.
+Il faut donc les installer à la main.
+
+```
+sudo apt update
+sudo apt install git build-essential
+git clone https://git.kernel.org/pub/scm/linux/kernel/git/iwlwifi/backport-iwlwifi.git
+cd backport-iwlwifi/
+make defconfig-iwlwifi-public
+sed -i 's/CPTCFG_IWLMVM_VENDOR_CMDS=y/# CPTCFG_IWLMVM_VENDOR_CMDS is not set/' .config
+make -j4
+sudo make install
+sudo reboot
+sudo modprobe iwlwifi
+```
+Tada!
+
 L'heure de Windows et/ou d'Ubuntu sont décalées
 ====================
 Sous Windows:
