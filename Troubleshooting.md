@@ -48,6 +48,7 @@ Si le grub repair ne fonctionne pas et renvoie une erreur concernant le boot loa
 ```
 sudo efibootmgr -o [BootOrder]
 ```
+(Placez entre les crochets la suite d'IDs des entrées efi dans l'ordre désiré, séparés par des virgules (vous pouvez obtenir les IDs via la commande `efibootmgr`))
 ( https://askubuntu.com/questions/485261/change-boot-order-using-efibootmgr )
 
 Drivers Wifi 
