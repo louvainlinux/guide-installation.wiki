@@ -54,17 +54,18 @@ sudo efibootmgr -o [BootOrder]
 Drivers Wifi 
 ===================
 
-Si le wifi ne fonctionne pas, vérifier si c'est une carte Braodcom avec :
+Si la carte wifi n'est pas reconnue, vous devez d'abord trouver le fabricant (Broadcom, Intel ou Realtek).
+Tapez la commande suivante :
 ```
-lspci -nn -d 14e4:
+lspci -knn | grep net -iA3
 ```
-Si c'est une carte Broadcom, suivre les instructions sur (la liste des cartes wifis supportées est régulièrement mise à jour) : 
+***Broadcom***
+
+Si c'est une carte Broadcom, suivre les instructions ici (la liste des cartes wifis supportées est régulièrement mise à jour) : 
 http://askubuntu.com/questions/55868/installing-broadcom-wireless-drivers
 
-Sinon, taper cette commande :
-```
-lspci -knn | grep Net -A3
-```
+***Realtek***
+
 Si c'est une carte Realtek, installer les drivers depuis ce github et les compiler en local de la manière suivante : 
 ```
 git clone https://github.com/lwfinger/rtlwifi_new.git
@@ -81,6 +82,7 @@ sudo modprobe -v rtl8723be ant_sel=2
 sudo ip link set wlp2s0 up
 sudo iw dev wlp2s0 scan
 ```
+Remplacez `wlps0` avec le nom de votre interface sans fil. Vous pouvez la trouver avec la commande `ip link` (elle devrait toujours commencer par *wl*)
 Si cela ne fonctionne pas mieux, mettez la valeur ant_sel à 1 plutôt que 2 et voyez si cela fonctionne mieux.
 A ce stade, le signal du wifi devrait être revenu à la normale. il faut cependant encore rendre ce paramètre permanent pour que cela fonctionne après les prochains reboot. Tapez la commande suivante en mode ROOT (via `sudo -i`) :
 ```
@@ -88,11 +90,9 @@ echo "options rtl8723be ant_sel=2" > /etc/modprobe.d/50-rtl8723be.conf
 ```
 Et voilà !
 
-Problème wifi PC récent
-======================
-Si la carte wifi est trop récente, les drivers iwlwifi ne fonctionnent pas sur ubuntu 18.04.
-Il faut donc les installer à la main.
+***Intel***
 
+Si la carte vient de chez Intel (*iwlwifi*), le problème vient sans doute du fait que le pc est plus récent que la version du kernel installée avec Ubuntu. Il faut donc installer les backports à la main (beaucoup plus prudent que de mettre à jour le kernel).
 ```
 sudo apt update
 sudo apt install git build-essential
