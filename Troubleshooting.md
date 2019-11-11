@@ -148,25 +148,6 @@ Ensuite, durant l'installation, choisir les driver propriétaires Nvidia (_insta
 Si vous comptez jouer sur ce pc, laissez les drivers Nvidia car leurs performances sont globalement meilleures.
 Dans le cas contraire, repassez aux drivers 'nouveau' (open-source) en post-install, car ils consomment moins de batterie; ils éteignent automatiquement la carte lorsqu'elle n'est pas utilisée.
 
-Freeze du clavier et de la souris sur le gestionnaire de sessions
-==================================================================
-Redémarrer la machine, appuyer la touche 'e' quand la fenêtre de Grub apparaît, avec l'entrée Ubuntu sélectionnée (pas encore démarrée...). Ajouter l'option 'nomodeset' devant 'quiet splash'. Appuyer sur F10.
-Pour ne pas réitérer cette manip à chaque allumage du PC, il faut rajouter cette option dans le fichier `/etc/default/grub` . Pour cela:
-`sudo vim /etc/default/grub` et on rajoute `nomodeset` à la ligne `GRUB_CMDLINE_LINUX_DEFAULT`. On devrait obtenir ceci:
-
-```
-GRUB_DEFAULT=0
-GRUB_HIDDEN_TIMEOUT=0
-GRUB_HIDDEN_TIMEOUT_QUIET=true
-GRUB_TIMEOUT=5
-GRUB_DISTRIBUTOR=`lsb_release -i -s 2> /dev/null || echo Debian`
-GRUB_CMDLINE_LINUX_DEFAULT="quiet splash nomodeset"
-GRUB_CMDLINE_LINUX=""
-```
-
-Sauvegarder le fichier et quitter, updater Grub ensuite.
-`sudo update-grub`
-
 Clavier et touchpad bloqués
 ===========================
 Le clavier et le touchpad sont bloqués après une durée complètement aléatoire; on remarque que la machine reçoit en continu un input de la même touche. Désactiver l'extension shell "Workspace indicator". D'autres extensions shell peuvent être en cause, notamment celles touchant au dock. Mettre à jour ou installer les drivers synaptics peut s'avérer utile (et salvateur) `sudo apt-get install xserver-xorg-input-synaptics`
