@@ -107,6 +107,10 @@ sudo modprobe iwlwifi
 ```
 Tada!
 
+***Mediatek***
+
+Toutes les instructions d'installation se trouvent [ici](https://doc.ubuntu-fr.org/wifi_bt_mt7630e)
+
 L'heure de Windows et/ou d'Ubuntu sont décalées
 ====================
 Sous Windows:
