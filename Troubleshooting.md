@@ -129,6 +129,12 @@ L'ordinateur boot directement sur Windows (Pas de boot entry dans l'UEFI) (Acer)
 
 Ajouter manuellement la boot entry dans l'UEFI. (avec secure boot reactivé). 
 
+La clé USB n'est pas bootable
+============================
+
+Il faut créer la Boot Entry soi-même (e.g. ASUS), pour cela, il faut le faire pointer vers
+/boot/BOOTx86_64.efi
+
 Ubuntu entry non-bootable (Acer)
 =================================
 
