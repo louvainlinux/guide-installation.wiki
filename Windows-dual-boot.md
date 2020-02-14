@@ -1,123 +1,105 @@
-A) Prise d'informations
-==================
+# A) Dans Windows : Préparation
 
-1. Architecture: x86_64 à priori (sauf pour PCs très vieux => parfois x86 ou tablettes: ARM). Processeur i3/i5/i7 -> tjs x86_64
-2. Secure boot: aller dans start menu, lancer powershell en admin et run `Confirm-SecureBootUEFI`. Résultats possibles:
-  + True: le secure boot est activé
-  + False: le secure boot est désactivé
-  + Cmdlet not supported on this platform: secure boot n'est pas supporté
-3. Méthode de partitionnement: GPT ou MBR.
-a priori: >= Windows 8 -> GPT, sinon MBR. Néanmoins, il existe encore des ordinateurs qui utilisent MBR, même sous Windows 10. Il est très important de vérifier cela au préalable.
-  + Lancer l'invite de commande
-  + run `diskpart` et ensuite run `list disk`
-  + Le résultat indique si le disque sur lequel on veut installer Ubuntu est en GPT par une étoile. Sinon, il est en MBR.
-  + Si le disque est en MBR: **ne surtout pas ajouter de partition EFI** lors de l'installation d'Ubuntu, au risque de rendre le PC impossible à booter par la suite. (Cf. Install party)
+Dire qu'on installe Ubuntu. À l'Install Party, on n'a pas le temps d'installer autre chose; en permanence, on pourrait faire d'autres distributions si on a le temps et la motivation (ça n'arrive pas souvent :p).
 
-B) Choix de l'utilisateur
-====================
+0. **Architecture :** Il y a trois types d'architectures :
+    + 64bits / amd64 (pc pas trop vieux) => Installer la dernière version d'Ubuntu LTS
+    + 32bits / x86 (machine ancienne) => Installer Ubuntu 16.04 - 32bits
+    + ARM (Microsoft Surface, Chromebooks) => Très galère, on a pas le temps en Install Party.
 
-1. Distro: dire qu'on installe Ubuntu. A l'Install Party, on installe rien d'autre; en permanence, on pourrait faire d'autres distributions si on a le temps et la motivation (ça n'arrive pas souvent :p )
-2. **Ne pas** chiffrer le `/home` sauf si demande explicite de l'utilisateur (+ de risques de pertes de données)
+1. **Secure boot :** Aller dans start menu, lancer Powershell en admin et run `Confirm-SecureBootUEFI`. Résultats possibles:
+    + `True`: le secure boot est activé *(retenez cette information)*
+    + `False`: le secure boot est désactivé *(nickel, moins de boulot pour la suite)*
+    + `Cmdlet not supported on this platform`: le secure boot n'est pas supporté *(nickel, moins de boulot pour la suite, mais vous allez sans doute vous retrouver avec un BIOS du cul à l'étape B)*
 
-C) Faire de la place
-=================
+2. **Chiffrement du disque :** Vérifier si Bitlocker (parfois appelé chiffrement du disque) est activé. Si oui, le désactiver (chercher bitlocker/chiffrement dans la barre de recherche). A vérifier tout particulièrement sur les nouveaux PC Dell, qui ont souvent cette option activée par défaut. **Attention :** si cela n'est pas fait, on ne pourra plus booter sous Windows si le Secureboot est désactivé.
 
-1. S'assurer d'avoir de la place sur le disque dur
-2. Réduire la partition via "Gestionnaire de Disques" (diskmgmt / compmgmt.msc)
-3. Si ça ne fonctionne pas alors qu'il y a de la place sur le disque dur, essayer une défragmentation/optimisation (peut être *très* long)
-4. Dans le cas où le Gestionnaire de disque de Windows bug (affiche moins de mémoire disponible qu'il devrait y en avoir), continuer l'installation comme si de rien n'était, puis démarrer sur Ubuntu et faire la partition à partir de GParted (se trouve dans la page de recherche d'Ubuntu très facilement). **Attention**, c'est une lotterie : parfois ceci va faire du mal à l'installation de Windows (mais en même temps il n'y a pas d'autre solution, donc elle va devoir souffrir pour rester belle).
-5. Taille à réduire :
-a) pour `/`: minimum 16 GB, mais très short 30GB est bien (l'intérêt de cette partition est d'y installer l'OS).
-b) SWAP: souvent 4GB si assez d'espace disque (Permet d'étendre la RAM de l'ordinateur lorsque celui-ci en a besoin)
-Taille de la ram ? Si bcp (usage normal : 8 GB suffisent) -> Pas besoin de swap
-c) `/home` séparée ou pas: de préférence, faire `/home` séparée, si assez d'espace disque (genre 30 GB pour `/` et 30 GB pour `/home` minimum)
-Intérêt: avec un `/home` séparé, on peut réinstaller facilement sans perdre de données.
-6. A ce stade, le gestionnaire de disques Windows vous affiche donc une cinquantaine de GB d'espace libre non alloué (en noir), selon les choix pris au point 5).
+3. **Méthode de partitionnement du disque :** GPT ou MBR.
+La plupart du temps, GPT si UEFI, et MBR si BIOS. **Cependant**, il y a des exceptions ! Il est donc **essentiel** de vérifier cela au risque de démolir le pc ! *A priori*, si >= Windows 8 -> GPT, sinon MBR *(à nouveau, il y a des exceptions)*.
+    + Lancer l'invite de commande en administrateur
+    + run `diskpart`, et ensuite `list disk`
+    + Le résultat indique si le disque sur lequel on veut installer Ubuntu est en GPT par une étoile. Sinon, il est en MBR.
+    + Si le disque est en MBR: **ne surtout pas ajouter de partition EFI** lors de l'installation d'Ubuntu, au risque de rendre le PC impossible à booter par la suite. *(voir plus loin)*
 
-D) Préparer Windows
-===============
+4. S'assurer d'avoir de la place sur le disque dur (on prend généralement 50Go, en précisant aux gens qu'on peut agrandir/réduire à souhait en perma). Typiquement, on regarde cela via l'explorateur de fichiers.
 
-A faire depuis Windows même : 
+5. **Réduire la partition Windows :** Lancer le gestionnaire de disques via la barre de recherche => `compmgmt` => Gestion des disques. Faire clic droit sur la partition que l'on veut réduire => Réduire le volume. Vous pouvez tout à fait libérer de l'espace sur plusieurs disque (typiquement, si il y a un petit SSD et un gros HDD; libérez alors min. 30Go sur le SSD, et la quantité que vous voulez sur le HDD (il y a svt plein de place, donc partez sur 50Go))  
+Parfois, Windows fait des siennes et ne permet pas de réduire autant que l'espace pourtant disponible sur le disque. Dans ce cas, deux options :
+    + S'il s'agit d'un HDD, tentez une défragmentation du disque, puis un redémarrage (peut être *très* long)
+    + Si ça ne fonctionne toujours pas, il faudra le faire depuis la clé Ubuntu. *(voir plus loin)*
 
-1. Désactiver le fast boot: `Control panel -> Power Options -> Choose what the power button does -> Change settings that are currently unavailable` (`Panneau de configuration -> Choisir les options d'alimentation -> Choisir ce que le bouton fait -> Changer les options non-disponibles`)
-2. Désactiver hibernation: Aller dans le cmd (ou Invite de commande) en tant qu'administrateur (pour se faire : un clic droit sur l'icône du cmd puis sélectionnez "lancer en tant qu'administrateur") puis tapez `powercfg.exe -h off`
-3. **Mettre l'horloge en UTC** (voir sur la page Troubleshooting : "Horloge: mauvaise heure dans Windows"). Afin de gagner du temps dans l'installation, il est plus intéressant de le faire **AVANT** d'avoir installé Ubuntu, bien que ce ne soit pas strictement nécessaire. Pensez aussi à désactiver la mise à jour automatique de l'heure à partir du réseau dans les options de Windows.
-4. Vérifier si bitlocker (chiffrement du disque dur) est activé. Si oui, le désactiver (chercher bitlocker dans la barre de recherche du menu démarrer). A vérifier tout particulièrement sur les nouveaux PC Dell, qui ont souvent cette option activée par défaut. Si cela n'est pas fait, alors on ne pourra plus booter sous Windows si le secureboot est désactivé.
-5. Si le disque dur est en mode RAID (et pas AHCI), suivre les insctructions à cette addresse afin de le passer en AHCI. Si ce n'est pas fait, le disque ne sera pas visible depuis la clé USB. (https://triplescomputers.com/blog/uncategorized/solution-switch-windows-10-from-raidide-to-ahci-operation/)
+    A ce stade, le gestionnaire de disques Windows devrait donc afficher une cinquantaine de GB d'espace libre non alloué (en noir).
 
-E) Booter sur la clé
-=================
+6. **Fast Boot :** Pour désactiver le démarrage rapide et/ou l'hibernation : Control panel => Power Options => Choose what the power button does => Change settings that are currently unavailable (Panneau de configuration => Choisir les options d'alimentation => Choisir ce que le bouton fait => Changer les options non-disponibles)
 
-1. Appuyer sur Shift (maj gauche) quand vous cliquez sur le bouton “Redémarrer” puis aller dans Troubleshoot puis
-UEFI Firmware Settings.
-2. Désactiver Secure Boot si possible (pas indispensable, mais ça simplifie le chargement de drivers non-libres et évite parfois des problèmes)
-3. Disable Fast Boot : Vérifier si le Fast Boot est bien désactivé, il arrive que même si on le désactive à partir de Windows, il reste quand même activé dans l'UEFI.
-3. Passer l'interface SATA en AHCI si elle est en mode RAID (si l'option est présente).
-4. Mettre la clé USB en priorité dans l’ordre de Boot. Si l’USB n’est pas proposé, essayer de redémarrer après
-avoir désactivé le Secure Boot. (la clé doit avoir été insérée avant le redémarrage pour pouvoir apparaître dans l'UEFI)
-5. Il se peut qu’il faille créer la Boot Entry soi-même (e.g. ASUS), pour cela, il faut le faire pointer vers
-/boot/BOOTx86_64.efi (plus de détails dans le section Troubleshooting).
-6. Remarque sur le SecureBoot: Ce n’est pas requis de désactiver SecureBoot dans le firmware pour
-Ubuntu 12.04.2 (64 bit versions) et plus récente si l’ordi a la “recommended Microsoft Third-Party
-Marketplace keys” dans son firmware. S’il y a un problème, il faut déclarer un launchpad bug dans le
-shim package. Cependant, on doit dans tous les cas désactiver le SecureBoot après l’étape Boot Repair.
-(Traduction : désactivez-le si vous pouvez,  au pire ça coute rien)
-7. Maintenant, on reboot et ça devrait booter sur la clé.
-8. Choisir “Try Ubuntu ...” au lieu de “Installer directement” pour avoir accès à GParted.
-9. Checker qu’on a bien booté en EFI avec `[ -d /sys/firmware/efi ] && echo "EFI mode" || echo "Legacy mode"`
+7. **Hibernation :** Pour désactiver l'hibernation : lancer l'invite de commande en tant qu'administrateur puis run `powercfg.exe -h off`
 
-F) Lancer l'installation
-=================
+8. **Mettre l'horloge en UTC :** Afin de gagner du temps après l'installation, il est plus intéressant de le faire AVANT d'avoir installé Ubuntu, bien que ce ne soit pas strictement nécessaire. Il est parfois nécessaire de désactiver la mise à jour automatique de l'heure à partir du réseau dans les options de Windows.
+    * Désactiver la mise à jour auto. de l'heure
+      + Windows 7 : Clic droit sur l'horloge => Ajuster la date et l'heure => Temps Internet => Changer les paramètres => Décocher "Synchroniser avec un serveur de Temps Internet"
+      + Windows 10 : Paramètres => Date & Heure => Désactiver "Régler l'heure automatiquement"
+    * Ouvrir l'éditeur de registre (*regedit*)
+    * Se rendre dans `HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\TimeZoneInformation`
+    * Faire un clic droit sur `TimeZoneInformation` et sélectionner Nouveau => Valeur QWORD 64 bits (ou 32 bits si vous êtes sous cette architecture, voir point A) 0.)
+    * Nommer la valeur `RealTimeIsUniversal`
+    * Double-cliquer sur la valeur créée, et mettre sa valeur à 1 et confirmer.
 
-1. Lancer l'installation depuis l'icône sur le bureau
-2. Lors du choix des partitions/disques, choisir “Installation personnalisée” ou “Autre chose”
-3. Créer une partition ext4 pour le point de montage `/` et une pour le point de montage `/home` (suivre les choix discutés au point B)5) ). Attention Important : Choisir comme type principal "primaire" si l'ordinateur a un UEFI, "Logique" si l'ordinateur a un BIOS.
-4. Pour l’installation du Boot Loader :
-Il existe deux écoles pour la partition EFI: 
-+ la première recommande de créer une seconde partition EFI séparée (de 250MB) sur laquelle on va installer grub.
-+ La deuxième préconise d'installer grub sur la même partition EFI que celle utilisée par Windows (qui est déjà présente dans la liste).
+    Tout ceci permet de contourner un problème à cause duquel la date de Windows se décale d'une heure après l'installation.
 
-En pratique, cela revient au même. L'installateur Ubuntu n'écrase pas la partition EFI de Windows. Il installe simplement l'exécutable de grub à coté de celui du Windows Boot Manager. Inversement, Windows n'écrase pas non plus la partition EFI.
-Cependant, il faut se méfier et faire preuve de la plus grande rigueur lorsqu'on ne trouve **PAS** de partition EFI préalablement à l'installation: cela veut dire que le disque est en mode MBR. Dans ce cas de figure, créer une partition EFI est dangereux; Windows ne bootera plus par la suite et il faudra faire un boot-repair. (Mais ça, vous le savez déjà si vous avez lu attentivement le point A) ;) )
+9. **Suite :** Insérer la clé USB d'installation, puis accéder au BIOS/UEFI. Pour ce faire, cliquer sur Redémarrer en maintenant la touche `Shift` (Maj. Gauche). Dans le menu qui s'ouvre, aller dans Troubleshooting => Advanced Options => UEFI Firmware Settings
 
-En bas de la fenêtre, choisissez votre partition de type “EFI” (ou celle de Windows selon votre choix) et surtout pas la racine du disque dur /dev/sda.
+# B) Dans le BIOS/UEFI : Configuration
 
-5. Si il y a deux/plusieurs disques sur l'ordinateur :
-Mettre de préférence le `/` sur le SSD (20 à 50 GB) et mettre le `/home` sur le disque dur.
-Dans tous les cas, mettre le support de boot sur le même périphérique que Windows (donc habituellement sur le SSD).
-+ Pour un UEFI, ça veut dire utiliser la partition EFI de Windows ou bien créer une nouvelle partition UEFI sur le même périphérique que celle de Windows (voir point 4)).
-+ Pour un BIOS ("legacy"), ça veut dire mettre une partition `/boot` sur ce périphérique, et mettre ce périphérique comme boot pour grub (donc, dans le champ en bas de la fenêtre, choisir `/dev/sda` ou `/dev/sdb` ou ..., et **PAS** une partition (donc pas de `/dev/sda1`) (contrairement, donc, au point 4)).
+1. **Fast Boot :** Désactiver l'option Fast Boot si elle est disponible (ce n'est pas la même que celle désactivée dans la section A))
 
-6. Lors du choix du mot de passe utilisateur : ne **SURTOUT PAS** utiliser la touche CAPS LOCK pour l'enregistrement du mot de passe sur Ubuntu, son comportement semble parfois être bugué (elle ne fait pas la même chose que Shift gauche comme attendu). Utiliser la touche Shift à la place, ça évite de devoir reset le mot de passe ensuite ! (La touche CAPS LOCK fonctionnera correctement à l'avenir, seul le programme d'installation est bugué)
+2. **Secure Boot :** Selon le résultat obtenu A) 1., il faudra peut-être désactiver le SecureBoot dans le BIOS/UEFI. Parfois, le SecureBoot est activé mais l'option est grisée. Dans ce cas, tentez d'assigner les User/Master Password du BIOS, cela permet parfois d'activer l'option (n'oubliez pas d'enlever ces mots de passe temporaires ensuite). Il arrive qu'il soit impossible de toucher de toucher à cette option quoi que l'on fasse : dans ce cas, il faudra le désactiver durant l'installation (*voir plus loin*).
 
-G) Se connecter à Internet (si nécessaire)
-============
+3. **Mode d'opération SATA :** <span style="color:red">Ceci est le point le plus important du Wiki, foirer ici peut DÉTRUIRE Windows et le rendre irrécupérable !</span> *(oui, je suis énervé)*  
+Les disques peuveut opérer de plusieurs manières :
+    + AHCI : ceci est le mode que l'on veut
+    + SCSI/IDE/autre : PC du millénaire précédent, aucun idée de si ça va marcher. dans le doute, suivre la procédure du point suivant (***aide souhaitée***)
+    + RAIDon/Intel RST : <span style="color:red">ATTENTION</span> Il faut passer vers AHCI, MAIS le faire directement ici va rendre Windows unbootable par la suite ! La procédure à suivre est la suivante :
+      + Retourner dans Windows
+      + Lancer l'invite de commande en admin, et run `bcdedit /set {current} safeboot minimal` (ou `bcdedit /set safeboot minimal` si cela ne marche pas)
+      + Redémarrer vers le BIOS/UEFI
+      + Passer le mode d'opération SATA vers AHCI
+      + Redémarrer, Windows sera maintenant en `Safe Mode`.
+      + Lancer l'invite de commande en admin, et run `bcdedit /deletevalue {current} safeboot` (ou `bcdedit /deletevalue safeboot` si cela ne marche pas)
+      + Redémarrer une dernière fois pour vérifier que Windows fonctionne.
 
-En wifi, si supporté, sinon en ethernet le temps d'installer les drivers wifi (voir la section Troubleshooting).
-Pour l'Install Party, cela implique d'avoir un PC qui redirige le wifi + un switch + des câbles.
+4. **Boot order :** Placer la clé USB en premier dans le boot order, puis redémarrer en sauvegardant les modifications.
 
-H) Tester si Linux démarre correctement
-==================
+# C) Sur la clé : Installation
 
-1. Terminer l’installation et redémarrer en retirant la clé USB quand c’est demandé. Normalement le
-grub s’affiche, Linux et Windows devraient être affichés. Choisir Linux et checker s’il boot correctement.
-Checker que Linux est bien en EFI avec
-`$ [ -d /sys/firmware/efi ] && echo ‘‘EFI mode’’ || echo ‘‘Legacy mode’’`
+1. Choisir “Try Ubuntu ...” au lieu de “Installer directement” pour avoir accès au terminal et à GParted.
+
+2. Checker si on a booté en EFI (disque en GPT) ou en mode Legacy (disque en MBR) en tapant la commande suivante dans un terminal : `[ -d /sys/firmware/efi ] && echo "EFI mode" || echo "Legacy mode"` *(retenez cette information)*
+
+3. Lancer GParted. Si le disque dur n'est pas visible, c'est que vous n'avez pas suivi correctement le point B) 3. (*je vais venir chez vous, sérieusement, apprenez à lire !*).
+
+4. Si vous n'aviez pas pu réduire la partition Windows depuis `compmgmt`, c'est le moment de le faire : clic droit sur la partition => réduire. **Attention**, c'est une lotterie : parfois ceci va faire du mal à l'installation de Windows (mais en même temps il n'y a pas d'autre solution, donc elle va devoir souffrir pour rester belle).
+
+5. **Création des partitions :** deux cas de figure se présentent selon le résultat du point C) 2. :
+    + Vous êtes en mode EFI :
+      + Il existe alors une partition FAT32 flaguée efi/boot (Windows Boot Manager).
+      + Créer une partition avec l'espace libre restant; Primary, ext4 et mettre `/` comme point de montage.
+      + Si on a libéré de l'espace sur le disque dur plus haut, y créer une partition Primary, ext4, et mettre `/home` comme point de montage
+    + Vous êtes en mode Legacy :
+      + Créer une partition de 512MB; Logical, ext4 et mettre `/boot` comme point de montage.
+      + Créer une partition avec l'espace libre restant; Logical, ext4 et mettre `/` comme point de montage.
+      + Si on a libéré de l'espace sur le disque dur plus haut, y créer une partition Logical, ext4, et mettre `/home` comme point de montage
+
+6. **Lancer l'installateur :** Cliquer sur l'icône sur le bureau et suivre les instructions à l'écran. À l'étape du choix des partitions/disques, choisir "Autre chose". Les partitions devraient apparaître correctement si vous avez bien suivi le point précédent.  
+Pour l'installation du boot loader (en bas de l'écran), sélectionnez la partition `Windows Boot Manager` (e.g. /dev/sda1) si vous êtes en mode EFI, ou la racine du disque sur lequel vous avez créé la partition `/boot` (e.g. /dev/sda) si vous êtes en mode Legacy.
+
+7. **Mot de passe utilisateur :** Lors du choix du mot de passe, ne **SURTOUT PAS** utiliser la touche CAPS LOCK pour l'enregistrement du mot de passe sur Ubuntu, son comportement semble parfois être bugué (elle ne fait pas la même chose que Shift gauche comme attendu). Utiliser la touche Shift à la place, ça évite de devoir reset le mot de passe ensuite ! (La touche CAPS LOCK fonctionnera correctement à l'avenir, seul le programme d'installation est bugué)
+
+# D) Finalisation/Vérification
+
+1. Terminer l’installation et redémarrer en retirant la clé USB quand c’est demandé. Normalement le Grub s’affiche, Linux et Windows devraient être affichés.  
+Choisir Windows et checker si l'heure est correcte, sinon la corriger maintenant. Puis redémarrer, choisir Linux et checker s’il boot correctement.
 2. Checker : son, luminosité, ...
 3. Démarrez “Additionnal drivers” pour installer des drivers supplémentaires (e.g. wifi, carte graphique). En cas de soucis avec les drivers graphiques, voir la section Troubleshooting.
-4. Il peut être intéressant d'installer Grub Customizer pour mettre Windows en boot par défaut dans Grub (c'est ce que les gens veulent généralement). 
-```
-sudo add-apt-repository ppa:danielrichter2007/grub-customizer
-sudo apt update
-sudo apt install grub-customizer
-```
-L'interface de Grub Customizer est très intuitive et permet de customiser l'écran d'accueil Grub de manière intensive.
-
-I) Vérifier que Windows marche toujours
-==============================
-
-1. Redémarrer sous Windows
-2. A ce moment, corriger l'heure de Windows si cela n'a pas été fait avant.
 
 Sources
 =======
