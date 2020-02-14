@@ -1,3 +1,13 @@
+Réordonner l'écran de Grub
+============================
+Il peut être intéressant d'installer Grub Customizer pour mettre Windows en boot par défaut dans Grub (c'est ce que les gens veulent généralement).
+```
+sudo add-apt-repository ppa:danielrichter2007/grub-customizer
+sudo apt update
+sudo apt install grub-customizer
+```
+L'interface de Grub Customizer est très intuitive et permet de customiser l'écran d'accueil Grub de manière intensive.
+
 L'ordinateur démarre directement sur Windows
 ============================
 
