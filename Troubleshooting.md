@@ -1,5 +1,5 @@
-Réordonner l'écran de Grub
-============================
+# Réordonner l'écran de Grub
+
 Il peut être intéressant d'installer Grub Customizer pour mettre Windows en boot par défaut dans Grub (c'est ce que les gens veulent généralement).
 ```
 sudo add-apt-repository ppa:danielrichter2007/grub-customizer
@@ -8,61 +8,33 @@ sudo apt install grub-customizer
 ```
 L'interface de Grub Customizer est très intuitive et permet de customiser l'écran d'accueil Grub de manière intensive.
 
-L'ordinateur démarre directement sur Windows
-============================
+# L'ordinateur démarre directement sur Windows
 
-This is a common problem and if you do not get a GRUB menu , re-installing or repairing grub will
-NOT HELP.
+Il peut y avoir plusieurs causes à ce problème. Appliquer ces résolutions dans l'ordre, jusqu'à trouver celle qui fonctionne :
+  + L'entrée Ubuntu n'est pas la première dans le Boot Order du BIOS. Chercher l'option `UEFI Boot Option Priority` ou `Boot Option Menu`. Windows est la plupart du temps la première option. Une fois l'option Ubuntu mise en premier, Grub apparaîtra et l'utilisateur aura le choix entre Ubuntu et Windows au démarrage.
+  + Windows a gardé le contrôle du Boot Manager, ou la partition EFI a mal été configurée pendant l'installation. Allez dans Windows, lancer l'invite de commande en administrateur et run `bcdedit /set {bootmgr} path \EFI\ubuntu\grubx64.efi`. Ceci configurera le Boot Manager pour prendre en compte le Grub Boot Manager.
+  + (Pour les disques en GPT/boot en EFI uniquement) Il est aussi possible de changer le Boot Order avec efibootmgr (depuis une session live sur une clé USB):
+  ```
+  sudo efibootmgr -o [BootOrder]
+  ```
+  Placer entre les crochets la suite d'IDs des entrées EFI dans l'ordre désiré, séparées par des virgules (vous pouvez obtenir les IDs via la commande `efibootmgr`)(https://askubuntu.com/questions/485261/change-boot-order-using-efibootmgr)
+  + Si aucune de ces options ne fonctionne, utiliser `boot-repair` *(voir plus bas)*
 
-Notice the “UEFI Boot Option Priority” or “Boot Option Menu” . Usually Windows is the default
-and Ubuntu will be an option.
+# L'ordinateur ne démarre que sur Ubuntu (et plus sur Windows)
 
-Once you select Ubuntu on the UEFI boot menu you will then get a grub menu. You should be able
-to boot either Ubuntu or Windows from the grub menu.
-
-Another issue that could make the system boot directly to Windows (without even showing the
-GRUB menu) is if either Windows took hold of the boot manager or after installing Ubuntu, the EFI
-partition was not properly configured for Windows. To solve this, simply go to Windows and open a
-terminal, then type the following (Need Administrative Privileges) :
-`bcdedit /set {bootmgr} path \EFI\ubuntu\grubx64.efi`
-
-This will configure the Windows Boot Manager to take into consideration the GRUB Boot Manager.
-This could still happen even after running the Boot Repair from within Ubuntu. So making sure that
-Windows reads the Ubuntu EFI partition, in case you are using an EFI boot system instead of the old
-BIOS, will solve it.
-
-Repairing the Boot
-=================
-
-Une fois l’installation finie, si Windows ne boot pas et il n’y a qu'Ubuntu qui boot, ne vous
-inquiétez pas. Il y a deux causes possibles:
-
-Si vous avez modifié le mode de l'interface SATA de RAID vers AHCI sans faire démarrer Windows en mode sans échec, un blue screen apaarait avec l'erreur `Inaccessible Boot Device`. Un simple redémarrage en mode sans échec devrait suffire, mais il peut être nécessaire de repasser en mode RAID, démarrer windows, puis le redémarrer en mode sans échec après avoir changé le mode de l'interface SATA en AHCI. Lors du prochain redémarrage de Windows il devrait booter normalement.
-
-Sinon, depuis Ubuntu, installez Boot-Repair en ouvrant un terminal et en tapant ce qui suit :
+Il y a deux causes possibles :
+  + Soit le mode de l'interface SATA a été modifié de RAID vers AHCI sans faire démarrer Windows en mode sans échec, un blue screen apparaît avec l'erreur `Inaccessible Boot Device`. Bien que ceci prouve que <span style="color:red">vous ne savez pas lire</span>, essayez de repasser en mode RAID, puis de suivre la procédure correspondante sur la page `Windows Dual Boot`. Courage, vous aussi pouvez y arriver.
+  + Soit y a un problème plus complexe; dans ce cas, installer et run `boot-repair` de la manière suivante :
 ```
 sudo add-apt-repository ppa:yannubuntu/boot-repair
 sudo apt-get update
 sudo apt-get install boot-repair
 boot-repair
 ```
-Boot Repair mentionnera que vous avec des erreur GRUB, que vous avez un systèmes EFI et que
-Ubuntu gère. Comme Ubuntu gère (Ça ne marche pas si Ubuntu ne gère pas !), cliquez sur “Apply” pour
-que boot repair répare tout. Maintenant, rebootez et vous devriez voir Windows et Ubuntu côte à côte.
-En cas de rare problème de boot, partitionnement ou utilisation de vieux disques durs sur de nouvelles
-cartes mères, la solution serait d’utiliser FixParts (http://www.rodsbooks.com/fixparts/) qui résoud
-les problèmes de partitions mal alignés ou autre problèmes de partitionnement.
+Boot Repair mentionnera peut-être des erreurs Grub, et que Ubuntu gère. Comme Ubuntu gère (ça ne marche pas si Ubuntu ne gère pas !), cliquer sur “Apply” pour que boot repair répare tout. Maintenant, reboot et Windows et Ubuntu devraient apparaître côte à côte.
+En cas de rares problèmes de boot, partitionnement ou utilisation de vieux disques durs sur de nouvelles cartes mères, la solution serait d’utiliser FixParts (http://www.rodsbooks.com/fixparts) qui résoud les problèmes de partitions mal alignées ou autre problèmes de partitionnement.
 
-Si le grub repair ne fonctionne pas et renvoie une erreur concernant le boot loader, changer le BootOrder avec efibootmgr:
-
-```
-sudo efibootmgr -o [BootOrder]
-```
-(Placez entre les crochets la suite d'IDs des entrées efi dans l'ordre désiré, séparés par des virgules (vous pouvez obtenir les IDs via la commande `efibootmgr`))
-( https://askubuntu.com/questions/485261/change-boot-order-using-efibootmgr )
-
-Drivers Wifi 
-===================
+# Drivers Wifi
 
 Si la carte wifi n'est pas reconnue, vous devez d'abord trouver le fabricant (Broadcom, Intel ou Realtek).
 Tapez la commande suivante :
@@ -71,12 +43,12 @@ lspci -knn | grep net -iA3
 ```
 ***Broadcom***
 
-Si c'est une carte Broadcom, suivre les instructions ici (la liste des cartes wifis supportées est régulièrement mise à jour) : 
+Si c'est une carte Broadcom, suivre les instructions ici (la liste des cartes wifis supportées est régulièrement mise à jour) :
 http://askubuntu.com/questions/55868/installing-broadcom-wireless-drivers
 
 ***Realtek***
 
-Si c'est une carte Realtek, installer les drivers depuis ce github et les compiler en local de la manière suivante : 
+Si c'est une carte Realtek, installer les drivers depuis ce github et les compiler en local de la manière suivante :
 ```
 git clone https://github.com/lwfinger/rtlwifi_new.git
 cd rtlwifi_new
@@ -121,8 +93,8 @@ Tada!
 
 Toutes les instructions d'installation se trouvent [ici](https://doc.ubuntu-fr.org/wifi_bt_mt7630e)
 
-L'heure de Windows et/ou d'Ubuntu sont décalées
-====================
+# L'heure de Windows et/ou d'Ubuntu sont décalées
+
 Sous Windows:
 
 1. Désactiver la mise à jour automatique de l'heure.
@@ -134,32 +106,27 @@ Sous Windows:
 5. Nommer la valeur `RealTimeIsUniversal`
 6. Double cliquer la valeur ainsi créée, mettre sa valeur à 1 et cliquer "OK"
 
-L'ordinateur boot directement sur Windows (Pas de boot entry dans l'UEFI) (Acer)
-============================
+# L'ordinateur boot directement sur Windows (Pas de boot entry dans l'UEFI) (Acer)
 
-Ajouter manuellement la boot entry dans l'UEFI. (avec secure boot reactivé). 
+Ajouter manuellement la boot entry dans l'UEFI. (avec secure boot reactivé).
 
-La clé USB n'est pas bootable
-============================
+# La clé USB n'est pas bootable
 
 Il faut créer la Boot Entry soi-même (e.g. ASUS), pour cela, il faut le faire pointer vers
 /boot/BOOTx86_64.efi
 
-Ubuntu entry non-bootable (Acer)
-=================================
+# Ubuntu entry non-bootable (Acer)
 
 Pour pouvoir le faire , il faut mettre un mot  de passe au bios puis aller dans les settings du bios et aller signer à la main la boot entry d'Ubuntu. N'oubliez pas d'enlever ensuite le mot de passe du bios !
 
-Le SSD n'est pas visible depuis la clé live Ubuntu
-===================================
+# Le SSD n'est pas visible depuis la clé live Ubuntu
 
 Dans l'UEFI, vérifier que le mode SATA (l'option devrait être dans la section _drives_ du bios) est mis sur AHCI (et pas RAID on)
 
 Attention, changer ce paramètre permet d'installer Ubuntu mais peut empêcher Windows de démarrer (**blue screen**). Suivez ce guide **AVANT** de changer le mode
 <https://triplescomputers.com/blog/uncategorized/solution-switch-windows-10-from-raidide-to-ahci-operation/>
 
-La live Ubuntu crash/écran noir pendant le chargement
-=======================================================
+# La live Ubuntu crash/écran noir pendant le chargement
 
 Vérifier si la personne possède une carte NVIDIA, parfois, certaines cartes ne sont pas compatibles.
 Si c'est le cas, aller dans le grub de la live usb (redémarrer), sélectionner (surligner) l'entrée ubuntu, et appuyer sur 'e'.  
@@ -168,24 +135,23 @@ Ensuite, durant l'installation, choisir les driver propriétaires Nvidia (_insta
 Si vous comptez jouer sur ce pc, laissez les drivers Nvidia car leurs performances sont globalement meilleures.
 Dans le cas contraire, repassez aux drivers 'nouveau' (open-source) en post-install, car ils consomment moins de batterie; ils éteignent automatiquement la carte lorsqu'elle n'est pas utilisée.
 
-Clavier et touchpad bloqués
-===========================
+# Clavier et touchpad bloqués
+
 Le clavier et le touchpad sont bloqués après une durée complètement aléatoire; on remarque que la machine reçoit en continu un input de la même touche. Désactiver l'extension shell "Workspace indicator". D'autres extensions shell peuvent être en cause, notamment celles touchant au dock. Mettre à jour ou installer les drivers synaptics peut s'avérer utile (et salvateur) `sudo apt-get install xserver-xorg-input-synaptics`
 
-Le trackpad ne marche pas sur les Acer
-=======================================
+# Le trackpad ne marche pas sur les Acer
+
 - Aller dans le bios et changer le trackpad de "advanced" à "basic"
 - Si le trackpad ne marche toujours pas, appuyer sur fn + f7 dans Ubuntu
 
-La panneau wifi se freeze au premier lancement
-===============================================
+# La panneau wifi se freeze au premier lancement
+
 Si tout le panneau de config se freeze au premier lancement, killer le panneau de config et le relancer, en général cela ne se produit qu'une fois
 - ouvrir un terminal
 - taper ```killall gnome-control-center```
 - relancer le panneau via l'interface graphique
 
-Casser un mot de passe Ubuntu
-===========================
+# Casser un mot de passe Ubuntu
 
 - Booter en live depuis une clef usb
 - Monter la partition sur lequel est installé le ubuntu cible dans un dossier (pour voir les disques, utiliser ```lsblk```)
@@ -195,8 +161,7 @@ Casser un mot de passe Ubuntu
 - taper et répeter le nouveau mot de passe
 - ```exit``` & ```reboot```
 
-Casser un mot de passe Windows 8/10
-===========================
+# Casser un mot de passe Windows 8/10
 
 - Nécessite une clé live d'installation de Windows et un accès au bios pour pouvoir booter dessus.
 - Ne fonctionne que si vous utilisez un compte Windows _local_ (c'est le cas la plupart du temps. Si vous vous connectez à Windows avec un compte Microsoft, reset son mot de passe est beaucoup plus simple, et s'effectue depuis le site de Microsoft).
@@ -209,15 +174,13 @@ Casser un mot de passe Windows 8/10
 7. Il va falloir redéplacer les fichiers copiés avant. Répétez l'étape 1, et dans la console mettez ```copy c:\utilman.exe c:\windows system32\utilman.exe```. Répondez **Yes**.
 8. Et voilà ! A l'avenir, pensez à mettre des questions de sécurité (dans les options de Windows) pour reset votre mot de passe, c'est plus rapide ;)
 
-Le calendrier est en allemand
-==============================
+# Le calendrier est en allemand
 
 1. Aller dans les setings, dans la partie région et langue
 2. ????
 3. profit
 
-Paramètres pour eduroam
-=======================
+# Paramètres pour eduroam
 
 - Wi-Fi security: WPA et WPA2 d'entreprise
 - Authentication: TLS avec tunnel (TTLS)
@@ -228,22 +191,17 @@ Paramètres pour eduroam
 - Username: identifiantUCL[@]wifi.uclouvain.be
 - Password: votreMotDePasseUCL
 
-Firefox est incapable de jouer des vidéos Netflix ou Facebook ou de la musique sur Spotify
-==========================================================================================
+# Firefox est incapable de jouer des vidéos Netflix ou Facebook ou de la musique sur Spotify
 
 - Ouvrir about:preferences et cocher "Play DRM-controlled content"
 - Ouvrir about:addons et vérifier que les plugins "OpenH264 Video Codec provided by Cisco Systems, Inc." et "Widevine Content Decryption Module provided by Google Inc." sont présents
 - Si Spotify, Netflix ou Facebook ne veulent toujours pas lancer de musique/vidéos, ouvrir about:support et clicker sur Refresh Firefox (sur la droite). Une fois fait, recocher "Play DRM-controlled content" dans les préférences et essayer de lancer Netflix. Note: cette opération éliminera les préférences de Firefox qui nécessiterons d'être refaites.
 
-
-Impossible (ou très difficile) de lire ce qu'on tape dans certains champs de Firefox quand on utilise un theme dark
-===================================================================================================================
+# Impossible (ou très difficile) de lire ce qu'on tape dans certains champs de Firefox quand on utilise un theme dark
 
 - Ouvrir about:config et rajouter un string avec "widget.content.gtk-theme-override" comme nom (sans les guillemets) et le nom d'un theme light en valeur, typiquement: "Adwaita:light" (toujours sans les guillemets).
 
-
-La carte Nvidia ne fonctionne pas malgré l'installation des drivers / Grub ne load pas les drivers Nvidia
-=========================================================================================================
+# La carte Nvidia ne fonctionne pas malgré l'installation des drivers / Grub ne load pas les drivers Nvidia
 
 _Symptômes observés:_
  * Les drivers Nvidia sont installés mais que la carte Nvidia n'apparait pas avec `lspci | grep VGA\ compatible\ controller` ni avec `lspci | grep 3D\ controller`.
@@ -256,8 +214,8 @@ _Solutions possibles:_
  * Spécifier à la main le driver pour GRUB: dans la config de l'entrée (appuyer sur `e` au lieu de `Enter` dans GRUB), juste après `quiet splash`, insérer `nomodeset grub_gfxmode=vesa`.
  * Utiliser internet (point dedépart: https://devtalk.nvidia.com/default/topic/1033110/linux/unable-to-start-xorg-gdm-on-ubuntu-18-04-with-nvidia-drivers-on-1060-gtx/?fbclid=IwAR0NhSyfgU8Xsctf_7m2PtMg2fMWcCzTPdDQTmNNjXVOBAeCrd2fg5cbr2g)
 
-Microsoft Surface
-=================
+# Microsoft Surface
+
 J'ai une Surface Book/Pro/Go/Laptop etc et rien ne va; le processeur est fou, l'écran tactile marche pas, la souris fait deux pixels de haut dans le shell ou n'importe quoi d'autre de bizarre? -> vérifier la compatibilité avec le kernel de Jakeday ( https://github.com/jakeday/linux-surface ) et l'installer.
 
 ```
