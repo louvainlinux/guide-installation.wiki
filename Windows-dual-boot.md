@@ -89,17 +89,19 @@ Les disques peuveut opérer de plusieurs manières :
       + Créer une partition avec l'espace libre restant; Logical, ext4 et mettre `/` comme point de montage.
       + Si on a libéré de l'espace sur le disque dur plus haut, y créer une partition Logical, ext4, et mettre `/home` comme point de montage
 
-6. **Lancer l'installateur :** Cliquer sur l'icône sur le bureau et suivre les instructions à l'écran. À l'étape du choix des partitions/disques, choisir "Autre chose". Les partitions devraient apparaître correctement si vous avez bien suivi le point précédent.  
-Pour l'installation du boot loader (en bas de l'écran), sélectionnez la partition `Windows Boot Manager` (e.g. /dev/sda1) si vous êtes en mode EFI, ou la racine du disque sur lequel vous avez créé la partition `/boot` (e.g. /dev/sda) si vous êtes en mode Legacy.
+6. **Lancer l'installateur :** Cliquer sur l'icône sur le bureau et suivre les instructions à l'écran.
+    + S'il n'était pas possible de désactiver le SecureBoot dans le BIOS/UEFI, cocher `Configure Secure Boot` à l'étape correspondante et choisir un mot de passe. Notez-le sur une feuille, il sera utile plus loin. N'utilisez pas de caractères sensibles à la disposition du clavier, vous devrez le rentre dans le BIOS qui ne supporte que la disposition QWERTY !
+    + À l'étape du choix des partitions/disques, choisir "Autre chose". Les partitions devraient apparaître correctement si vous avez bien suivi le point précédent.  
+    Pour l'installation du boot loader (en bas de l'écran), sélectionnez la partition `Windows Boot Manager` (e.g. /dev/sda1) si vous êtes en mode EFI, ou la racine du disque sur lequel vous avez créé la partition `/boot` (e.g. /dev/sda) si vous êtes en mode Legacy.
 
 7. **Mot de passe utilisateur :** Lors du choix du mot de passe, ne **SURTOUT PAS** utiliser la touche CAPS LOCK pour l'enregistrement du mot de passe sur Ubuntu, son comportement semble parfois être bugué (elle ne fait pas la même chose que Shift gauche comme attendu). Utiliser la touche Shift à la place, ça évite de devoir reset le mot de passe ensuite ! (La touche CAPS LOCK fonctionnera correctement à l'avenir, seul le programme d'installation est bugué)
 
 # D) Finalisation/Vérification
 
-1. Terminer l’installation et redémarrer en retirant la clé USB quand c’est demandé. Normalement le Grub s’affiche, Linux et Windows devraient être affichés.  
-Choisir Windows et checker si l'heure est correcte, sinon la corriger maintenant. Puis redémarrer, choisir Linux et checker s’il boot correctement.
-2. Checker : son, luminosité, ...
-3. Démarrez “Additionnal drivers” pour installer des drivers supplémentaires (e.g. wifi, carte graphique). En cas de soucis avec les drivers graphiques, voir la section Troubleshooting.
+1. Terminer l’installation et redémarrer en retirant la clé USB quand c’est demandé. Normalement le Grub s’affiche, Linux et Windows devraient être affichés. Si le SecureBoot n'avait pas pu être désactivé, et qu'un mot de passe a été créé pendant l'installation *(voir au-dessus)*, un écran bleu apparaîtra au redémarrage. Vous avez alors 10 secondes pour sélectionner l'option `Enroll MOK`. (Si vous loupez cette fenêtre, lancez `sudo mokutil --disable-validation` depuis Ubuntu). Suivez les instructions à l'écran pour désactiver le SecureBoot grâce au mot de passe créé plus haut.
+2. Choisir Windows et checker si l'heure est correcte, sinon la corriger maintenant. Puis redémarrer, choisir Linux et checker s’il boot correctement.
+3. Checker : son, luminosité, ...
+4. Démarrez “Additionnal drivers” pour installer des drivers supplémentaires (e.g. wifi, carte graphique). En cas de soucis avec les drivers graphiques, voir la section Troubleshooting.
 
 Sources
 =======
