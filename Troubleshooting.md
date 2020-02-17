@@ -230,7 +230,7 @@ cd ~/linux-surface && sudo sh setup.sh
 Nb: les drivers Nvidia propriétaires de fonctionnent apparemment actuellement que sur les Surface Book 2.
 
 # Configuration du wifi de l'ephec
-* Aller dans l'onflet **Wi-Fi Security**
+* Aller dans l'onglet **Wi-Fi Security**
 * Aller à l'option *Security*
 * Mettre cette option en : **WPA/WPA2 Enterprise**
 * Aller à l'option *Authentication*
