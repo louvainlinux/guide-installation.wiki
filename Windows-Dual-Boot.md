@@ -46,7 +46,7 @@ Parfois, Windows fait des siennes et ne permet pas de réduire autant que l'espa
 
     Tout ceci permet de contourner un problème à cause duquel la date de Windows se décale d'une heure après l'installation.
 
-9. Faire booter Windows en safe mode jusqu'à la fin de l'installation. La procédure à suivre est la suivante: 
+9. **Faire booter Windows en safe mode jusqu'à la fin de l'installation**. La procédure à suivre est la suivante: 
       + Lancer l'invite de commande en admin, et run `bcdedit /set {current} safeboot minimal` (ou `bcdedit /set safeboot minimal` si cela ne marche pas).
 10. **Suite :** Insérer la clé USB d'installation, puis accéder au BIOS/UEFI. Pour ce faire, cliquer sur Redémarrer en maintenant la touche `Shift` (Maj. Gauche). Dans le menu qui s'ouvre, aller dans Troubleshooting => Advanced Options => UEFI Firmware Settings
 
@@ -59,7 +59,7 @@ Parfois, Windows fait des siennes et ne permet pas de réduire autant que l'espa
 3. **Mode d'opération SATA :** <span style="color:red">Ceci est le point le plus important du Wiki, foirer ici peut DÉTRUIRE Windows et le rendre irrécupérable !</span> *(oui, je suis énervé)*  
 Les disques peuveut opérer de plusieurs manières :
     + AHCI : ceci est le mode que l'on veut
-    + SCSI/IDE/RAID/autre : PC du millénaire précédent, aucun idée de si ça va marcher. dans le doute, suivre la procédure du point suivant (***aide souhaitée***)
+    + SCSI/IDE/autre : PC du millénaire précédent, aucun idée de si ça va marcher. dans le doute, suivre la procédure du point suivant (***aide souhaitée***)
     + RAIDon/Intel RST : <span style="color:red">ATTENTION</span> Il faut passer vers AHCI, MAIS le faire directement ici va rendre Windows unbootable par la suite ! Il **faut** faire booter Windows en safe mode.
 
 4. **Boot order :** Placer la clé USB en premier dans le boot order, puis redémarrer en sauvegardant les modifications.
