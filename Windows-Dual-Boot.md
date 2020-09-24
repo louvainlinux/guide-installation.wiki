@@ -4,7 +4,7 @@ Dire qu'on installe Ubuntu. À l'Install Party, on n'a pas le temps d'installer 
 
 0. **Architecture :** Il y a trois types d'architectures :
     + 64bits / amd64 (pc pas trop vieux) => Installer la dernière version d'Ubuntu LTS
-    + 32bits / x86 (machine ancienne) => Installer Ubuntu 16.04 - 32bits
+    + 32bits / x86 (machine ancienne) => Plus possible d'installer Ubuntu sur ces machines, renvoyer en perma si la personne veut une autre distro.
     + ARM (Microsoft Surface, Chromebooks) => Très galère, on a pas le temps en Install Party.
 
 1. **Secure boot :** Aller dans start menu, lancer Powershell en admin et run `Confirm-SecureBootUEFI`. Résultats possibles:
