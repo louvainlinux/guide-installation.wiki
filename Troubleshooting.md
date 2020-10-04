@@ -1,3 +1,8 @@
+# Passer le mode d'opération SATA en AHCI
+
+1. Sortir du BIOS sans modifier le mode d'opération et booter Windows.
+2. Demander à la personne si elle se souvient de son mot de passe Microsoft. Celui-ci est généralement différent du mot de passe Windows et correspond au mot de passe de l'adresse mail utilisée pour activer Windows. Si la personne ne se souvient pas de ce mot de passe, entammer une récupération de mot de passe. Si cette opération n'est pas faite, il sera impossible de se connecter une fois le mode sans échec activé.
+
 # Réordonner l'écran de Grub
 
 Il peut être intéressant d'installer Grub Customizer pour mettre Windows en boot par défaut dans Grub (c'est ce que les gens veulent généralement).
