@@ -46,9 +46,7 @@ Parfois, Windows fait des siennes et ne permet pas de réduire autant que l'espa
 
     Tout ceci permet de contourner un problème à cause duquel la date de Windows se décale d'une heure après l'installation.
 
-9. **Faire booter Windows en safe mode jusqu'à la fin de l'installation**. La procédure à suivre est la suivante: 
-      + Lancer l'invite de commande en admin, et run `bcdedit /set {current} safeboot minimal` (ou `bcdedit /set safeboot minimal` si cela ne marche pas).
-10. **Suite :** Insérer la clé USB d'installation, puis accéder au BIOS/UEFI. Pour ce faire, cliquer sur Redémarrer en maintenant la touche `Shift` (Maj. Gauche). Dans le menu qui s'ouvre, aller dans Troubleshooting => Advanced Options => UEFI Firmware Settings
+9. **Suite :** Insérer la clé USB d'installation, puis accéder au BIOS/UEFI. Pour ce faire, cliquer sur Redémarrer en maintenant la touche `Shift` (Maj. Gauche). Dans le menu qui s'ouvre, aller dans Troubleshooting => Advanced Options => UEFI Firmware Settings
 
 # B) Dans le BIOS/UEFI : Configuration
 
@@ -60,7 +58,7 @@ Parfois, Windows fait des siennes et ne permet pas de réduire autant que l'espa
 Les disques peuveut opérer de plusieurs manières :
     + AHCI : ceci est le mode que l'on veut
     + SCSI/IDE/autre : PC du millénaire précédent, aucun idée de si ça va marcher. dans le doute, suivre la procédure du point suivant (***aide souhaitée***)
-    + RAIDon/Intel RST : <span style="color:red">ATTENTION</span> Il faut passer vers AHCI, MAIS le faire directement ici va rendre Windows unbootable par la suite ! Il **faut** faire booter Windows en safe mode.
+    + RAIDon/Intel RST : <span style="color:red">ATTENTION</span> Il faut passer vers AHCI, MAIS le faire directement ici va rendre Windows unbootable par la suite ! Il **faut** faire booter Windows en safe mode. La procédure pour ce faire se trouve dans Troubleshooting.
 
 4. **Boot order :** Placer la clé USB en premier dans le boot order, puis redémarrer en sauvegardant les modifications.
 
@@ -72,7 +70,7 @@ Les disques peuveut opérer de plusieurs manières :
 
 3. Lancer GParted. Si le disque dur n'est pas visible, c'est que vous n'avez pas suivi correctement le point B) 3. (*je vais venir chez vous, sérieusement, apprenez à lire !*).
 
-4. Si vous n'aviez pas pu réduire la partition Windows depuis `compmgmt`, c'est le moment de le faire : clic droit sur la partition => réduire. **Attention**, c'est une lotterie : parfois ceci va faire du mal à l'installation de Windows (mais en même temps il n'y a pas d'autre solution, donc elle va devoir souffrir pour rester belle).
+4. Si vous n'aviez pas pu réduire la partition Windows depuis `compmgmt`, c'est le moment de le faire : clic droit sur la partition => réduire. **Attention**, c'est une lotterie : parfois ceci va faire du mal à l'installation de Windows (mais en même temps il n'y a pas d'autre solution, donc elle va devoir souffrir pour rester belle). Pour éviter d'endommager Windows, il est recommandé de mettre Windows en mode sans échec au préalable. La procédure pour ce faire est la même que celle indiquée pour l'AHCI dans Troubleshooting.
 
 5. **Création des partitions :** deux cas de figure se présentent selon le résultat du point C) 2. :
     + Vous êtes en mode EFI :
@@ -94,9 +92,7 @@ Les disques peuveut opérer de plusieurs manières :
 # D) Finalisation/Vérification
 
 1. Terminer l’installation et redémarrer en retirant la clé USB quand c’est demandé. Normalement le Grub s’affiche, Linux et Windows devraient être affichés. Si le SecureBoot n'avait pas pu être désactivé, et qu'un mot de passe a été créé pendant l'installation *(voir au-dessus)*, un écran bleu apparaîtra au redémarrage. Vous avez alors 10 secondes pour sélectionner l'option `Enroll MOK`. (Si vous loupez cette fenêtre, lancez `sudo mokutil --disable-validation` depuis Ubuntu). Suivez les instructions à l'écran pour désactiver le SecureBoot grâce au mot de passe créé plus haut.
-2. Choisir Windows et checker si l'heure est correcte, sinon la corriger maintenant. Désactiver le safe boot:
-     + Lancer l'invite de commande en admin, et run `bcdedit /deletevalue {current} safeboot` (ou `bcdedit /deletevalue safeboot` si cela ne marche pas)
-      + Redémarrer une dernière fois pour vérifier que Windows fonctionne.
+2. Choisir Windows et checker si l'heure est correcte, sinon la corriger maintenant.
 3. Redémarrer, choisir Linux et checker s’il boot correctement. Checker : son, luminosité, ...
 4. Démarrez “Additionnal drivers” pour installer des drivers supplémentaires (e.g. wifi, carte graphique). En cas de soucis avec les drivers graphiques, voir la section Troubleshooting.
 
