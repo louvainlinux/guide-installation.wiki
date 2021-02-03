@@ -34,13 +34,13 @@ L'interface de Grub Customizer est très intuitive et permet de customiser l'éc
 
 Il peut y avoir plusieurs causes à ce problème. Appliquer ces résolutions dans l'ordre, jusqu'à trouver celle qui fonctionne :
   + L'entrée Ubuntu n'est pas la première dans le Boot Order du BIOS. Chercher l'option `UEFI Boot Option Priority` ou `Boot Option Menu`. Windows est la plupart du temps la première option. Une fois l'option Ubuntu mise en premier, Grub apparaîtra et l'utilisateur aura le choix entre Ubuntu et Windows au démarrage.
-  + Windows a gardé le contrôle du Boot Manager, ou la partition EFI a mal été configurée pendant l'installation. Allez dans Windows, lancer l'invite de commande en administrateur et run `bcdedit /set {bootmgr} path \EFI\ubuntu\grubx64.efi`. Ceci configurera le Boot Manager pour prendre en compte le Grub Boot Manager.
   + (Pour les disques en GPT/boot en EFI uniquement) Il est aussi possible de changer le Boot Order avec efibootmgr (depuis une session live sur une clé USB):
   ```
   sudo efibootmgr -o [BootOrder]
   ```
   Placer entre les crochets la suite d'IDs des entrées EFI dans l'ordre désiré, séparées par des virgules (vous pouvez obtenir les IDs via la commande `efibootmgr`)(https://askubuntu.com/questions/485261/change-boot-order-using-efibootmgr)
   + Si aucune de ces options ne fonctionne, utiliser `boot-repair` *(voir plus bas)*
+  + Si `boot-repair` ne résoue pas le problème, il se peut que Windows ai gardé le contrôle du Boot Manager, ou la partition EFI a mal été configurée pendant l'installation. Il est possible de forcer le Windows Boot Manager à boot grub plutôt que Windows, mais ***cet solution est censée être gérée par boot-repair et est potentiellement destructive. Assurez vous d'avoir un back-up et de pouvoir réinstaller Windows si besoin***, il se peut que votre ordinateur ai besoin d'être  remis en configuration d'usine. Allez dans Windows, lancer l'invite de commande en administrateur et run `bcdedit /set {bootmgr} path \EFI\ubuntu\grubx64.efi`. Ceci configurera le Boot Manager pour prendre en compte le Grub Boot Manager.
 
 # L'ordinateur ne démarre que sur Ubuntu (et plus sur Windows)
 
